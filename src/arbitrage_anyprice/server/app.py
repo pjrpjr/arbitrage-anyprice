@@ -67,8 +67,8 @@ def create_app(
         return response
 
     def _latest_risk_free_rate() -> dict[str, Any] | None:
-        latest = ledger.get_latest_run()
-        if not latest:
+        target = ledger.get_latest_ok_run()
+        if not target:
             return None
         with ledger.connection() as conn:
             row = conn.execute(
@@ -77,8 +77,16 @@ def create_app(
                 WHERE run_id = ? AND metric_type = 'RISK_FREE_RATE'
                 ORDER BY id DESC LIMIT 1
                 """,
-                (latest["run_id"],),
+                (target["run_id"],),
             ).fetchone()
+            if not row:
+                row = conn.execute(
+                    """
+                    SELECT source, rate, as_of_date FROM macro_fx_rates
+                    WHERE metric_type = 'RISK_FREE_RATE'
+                    ORDER BY id DESC LIMIT 1
+                    """
+                ).fetchone()
         return dict(row) if row else None
 
     @app.get("/", include_in_schema=False)
@@ -92,21 +100,30 @@ def create_app(
     async def health() -> dict[str, Any]:
         chain = ledger.verify_hash_chain()
         latest = ledger.get_latest_run()
+        display = ledger.get_latest_ok_run()
+        status_counts = ledger.get_run_status_counts()
         return {
             "status": "ok",
             "version": "0.2.0",
             "posture": "ZERO_CUSTODY_READ_ONLY_ANALYTICS",
             "pragmas": ledger.get_pragmas(),
             "hash_chain": chain,
+            "ok_runs": status_counts["ok_runs"],
+            "partial_ok_runs": status_counts["partial_ok_runs"],
             "latest_run_id": latest["run_id"] if latest else None,
+            "display_run_id": display["run_id"] if display else None,
             "latest_completed_at_utc": latest["completed_at_utc"] if latest else None,
         }
 
     @app.get("/api/v1/summary")
     async def api_summary() -> dict[str, Any]:
-        latest = ledger.get_latest_run()
+        latest_raw = ledger.get_latest_run()
+        display_raw = ledger.get_latest_ok_run()
+        latest_parsed = ledger.parse_run_row(latest_raw)
+        display_parsed = ledger.parse_run_row(display_raw)
         chain = ledger.verify_hash_chain()
-        venue_counts = ledger.query_latest_counts_by_venue()
+        status_counts = ledger.get_run_status_counts()
+        venue_counts = ledger.query_latest_counts_by_venue(prefer_ok=True)
         runs = ledger.list_runs(limit=10)
         backtest = compute_spread_decay_backtest(ledger)
         return {
@@ -114,13 +131,17 @@ def create_app(
             "version": "0.2.0",
             "posture": "Strictly read-only market analytics; $0 custody; zero automated order execution.",
             "hash_chain": chain,
-            "latest_run": runs[0] if runs else None,
+            "ok_runs": status_counts["ok_runs"],
+            "partial_ok_runs": status_counts["partial_ok_runs"],
+            "latest_run": latest_parsed,
+            "display_run_id": display_parsed["run_id"] if display_parsed else None,
+            "display_run": display_parsed,
             "venue_breakdown": venue_counts,
             "risk_free_rate": _latest_risk_free_rate(),
             "capture_span_hours": backtest["capture_span_hours"],
             "recent_runs_count": len(runs),
             "db_path": str(ledger.db_path.name),
-            "has_snapshot": latest is not None,
+            "has_snapshot": latest_raw is not None,
         }
 
     @app.get("/api/v1/spreads")
@@ -128,11 +149,15 @@ def create_app(
         arena: str | None = Query(default=None),
         limit: int = Query(default=100, ge=1, le=500),
     ) -> dict[str, Any]:
-        spreads = ledger.query_latest_spreads(arena=arena, limit=limit)
+        spreads = ledger.query_latest_spreads(arena=arena, limit=limit, prefer_ok=True)
         latest = ledger.get_latest_run()
+        display = ledger.get_latest_ok_run()
         return {
-            "run_id": latest["run_id"] if latest else None,
-            "snapshot_sha256": latest["snapshot_sha256"] if latest else None,
+            "run_id": display["run_id"] if display else None,
+            "display_run_id": display["run_id"] if display else None,
+            "latest_run_id": latest["run_id"] if latest else None,
+            "snapshot_sha256": display["snapshot_sha256"] if display else None,
+            "head_sha256": latest["snapshot_sha256"] if latest else None,
             "count": len(spreads),
             "spreads": spreads,
         }
@@ -142,11 +167,15 @@ def create_app(
         arena: str | None = Query(default=None),
         limit: int = Query(default=100, ge=1, le=500),
     ) -> dict[str, Any]:
-        traps = ledger.query_latest_traps(arena=arena, limit=limit)
+        traps = ledger.query_latest_traps(arena=arena, limit=limit, prefer_ok=True)
         latest = ledger.get_latest_run()
+        display = ledger.get_latest_ok_run()
         return {
-            "run_id": latest["run_id"] if latest else None,
-            "snapshot_sha256": latest["snapshot_sha256"] if latest else None,
+            "run_id": display["run_id"] if display else None,
+            "display_run_id": display["run_id"] if display else None,
+            "latest_run_id": latest["run_id"] if latest else None,
+            "snapshot_sha256": display["snapshot_sha256"] if display else None,
+            "head_sha256": latest["snapshot_sha256"] if latest else None,
             "count": len(traps),
             "quarantined_traps": traps,
         }
@@ -249,14 +278,18 @@ def create_app(
         )
         if isinstance(gate, JSONResponse):
             return gate
-        spreads = ledger.query_latest_spreads(arena=arena, limit=limit)
+        spreads = ledger.query_latest_spreads(arena=arena, limit=limit, prefer_ok=True)
         latest = ledger.get_latest_run()
+        display = ledger.get_latest_ok_run()
         return JSONResponse(
             status_code=200,
             content={
                 "payment_receipt": gate,
-                "run_id": latest["run_id"] if latest else None,
-                "snapshot_sha256": latest["snapshot_sha256"] if latest else None,
+                "run_id": display["run_id"] if display else None,
+                "display_run_id": display["run_id"] if display else None,
+                "latest_run_id": latest["run_id"] if latest else None,
+                "snapshot_sha256": display["snapshot_sha256"] if display else None,
+                "head_sha256": latest["snapshot_sha256"] if latest else None,
                 "count": len(spreads),
                 "spreads": spreads,
             },

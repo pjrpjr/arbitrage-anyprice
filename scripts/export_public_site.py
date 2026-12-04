@@ -48,15 +48,19 @@ def export_public_site(
 
     chain = ledger.verify_hash_chain()
     latest = ledger.get_latest_run()
+    display = ledger.get_latest_ok_run()
+    latest_parsed = ledger.parse_run_row(latest)
+    display_parsed = ledger.parse_run_row(display)
+    status_counts = ledger.get_run_status_counts()
     runs = ledger.list_runs(limit=20)
-    venue_counts = ledger.query_latest_counts_by_venue()
-    spreads = ledger.query_latest_spreads(limit=200)
-    traps = ledger.query_latest_traps(limit=200)
+    venue_counts = ledger.query_latest_counts_by_venue(prefer_ok=True)
+    spreads = ledger.query_latest_spreads(limit=200, prefer_ok=True)
+    traps = ledger.query_latest_traps(limit=200, prefer_ok=True)
     backtest = compute_spread_decay_backtest(ledger)
     csv_text = export_backtest_csv(ledger)
 
     rfr: dict[str, Any] | None = None
-    if latest:
+    if display:
         with ledger.connection() as conn:
             row = conn.execute(
                 """
@@ -64,8 +68,16 @@ def export_public_site(
                 WHERE run_id = ? AND metric_type = 'RISK_FREE_RATE'
                 ORDER BY id DESC LIMIT 1
                 """,
-                (latest["run_id"],),
+                (display["run_id"],),
             ).fetchone()
+            if not row:
+                row = conn.execute(
+                    """
+                    SELECT source, rate, as_of_date FROM macro_fx_rates
+                    WHERE metric_type = 'RISK_FREE_RATE'
+                    ORDER BY id DESC LIMIT 1
+                    """
+                ).fetchone()
             if row:
                 rfr = dict(row)
 
@@ -75,7 +87,11 @@ def export_public_site(
         "posture": "Strictly read-only market analytics; $0 custody; zero automated order execution.",
         "exported_at_utc": utc_now_iso(),
         "hash_chain": chain,
-        "latest_run": runs[0] if runs else None,
+        "ok_runs": status_counts["ok_runs"],
+        "partial_ok_runs": status_counts["partial_ok_runs"],
+        "latest_run": latest_parsed,
+        "display_run_id": display_parsed["run_id"] if display_parsed else None,
+        "display_run": display_parsed,
         "venue_breakdown": venue_counts,
         "risk_free_rate": rfr,
         "capture_span_hours": backtest["capture_span_hours"],
@@ -83,14 +99,20 @@ def export_public_site(
         "has_snapshot": latest is not None,
     }
     spreads_payload = {
-        "run_id": latest["run_id"] if latest else None,
-        "snapshot_sha256": latest["snapshot_sha256"] if latest else None,
+        "run_id": display["run_id"] if display else None,
+        "display_run_id": display["run_id"] if display else None,
+        "latest_run_id": latest["run_id"] if latest else None,
+        "snapshot_sha256": display["snapshot_sha256"] if display else None,
+        "head_sha256": latest["snapshot_sha256"] if latest else None,
         "count": len(spreads),
         "spreads": spreads,
     }
     traps_payload = {
-        "run_id": latest["run_id"] if latest else None,
-        "snapshot_sha256": latest["snapshot_sha256"] if latest else None,
+        "run_id": display["run_id"] if display else None,
+        "display_run_id": display["run_id"] if display else None,
+        "latest_run_id": latest["run_id"] if latest else None,
+        "snapshot_sha256": display["snapshot_sha256"] if display else None,
+        "head_sha256": latest["snapshot_sha256"] if latest else None,
         "count": len(traps),
         "quarantined_traps": traps,
     }
@@ -114,6 +136,9 @@ def export_public_site(
         "service": "Arbitrage-AnyPrice",
         "exported_at_utc": utc_now_iso(),
         "latest_run_id": latest["run_id"] if latest else None,
+        "display_run_id": display["run_id"] if display else None,
+        "ok_runs": status_counts["ok_runs"],
+        "partial_ok_runs": status_counts["partial_ok_runs"],
         "head_sha256": chain.get("head_sha256"),
         "chain_valid": chain.get("chain_valid"),
         "total_runs": chain.get("total_runs"),

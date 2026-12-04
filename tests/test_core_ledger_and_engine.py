@@ -359,3 +359,100 @@ async def test_fastapi_server_mcp_x402_and_creem_endpoints(tmp_path: Path, monke
     bt = compute_spread_decay_backtest(SnapshotLedger(db))
     assert bt["total_poll_runs"] == 0
     assert "opportunity_key" in export_backtest_csv(SnapshotLedger(db))
+
+
+def test_partial_ok_trailing_run_preserves_display_snapshot_and_chain_head(tmp_path: Path) -> None:
+    """A trailing partial_ok run must not blank out query_latest_spreads/traps/counts while chain stays anchored on head."""
+    from arbitrage_anyprice.models import SpreadEvaluation
+
+    db = tmp_path / "partial_resilience.sqlite3"
+    ledger = SnapshotLedger(db)
+    now = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)
+    pm = PredictionMarket(
+        venue="polymarket",
+        market_id="pm-ok-1",
+        question="Will FOMC cut rates by 25bps?",
+        rules_text="Resolves YES if the official Federal Reserve FOMC statement cuts target upper bound by 25bps.",
+        resolution_source="Federal Reserve FOMC",
+        close_time_utc=_iso(now + timedelta(days=10)),
+        currency_type=CurrencyType.USDC,
+        captured_at_utc=_iso(now),
+    )
+    spread = SpreadEvaluation(
+        arena="compute_gpu_vs_api",
+        opportunity_key="vastai:1||openrouter:llama||int4",
+        title="Compute Arb: 1x H100 SXM vs Llama 70B",
+        venue_a="vastai",
+        venue_b="openrouter",
+        instrument_a="1x H100 SXM",
+        instrument_b="meta-llama/llama-3.3-70b-instruct",
+        gross_edge_pct=40.0,
+        fee_drag_pct=5.0,
+        net_edge_pct=35.0,
+        executable_notional_usd=1000.0,
+        audit_status=AuditVerdict.ADVISORY_COMPUTE,
+        captured_at_utc=_iso(now),
+    )
+    trap = SpreadEvaluation(
+        arena="prediction_cross_venue",
+        opportunity_key="polymarket:pm-ok-1||manifold:m1",
+        title="Play-money trap",
+        venue_a="polymarket",
+        venue_b="manifold",
+        instrument_a="pm-ok-1",
+        instrument_b="m1",
+        gross_edge_pct=15.0,
+        net_edge_pct=0.0,
+        executable_notional_usd=0.0,
+        audit_status=AuditVerdict.QUARANTINED,
+        quarantine_reasons=["Manifold uses play-money MANA_PLAY."],
+        trap_category="PLAY_MONEY_CONFLATION",
+        captured_at_utc=_iso(now),
+    )
+
+    run_ok = ledger.record_snapshot(
+        started_at_utc=_iso(now),
+        prediction_markets=[pm],
+        orderbooks=[],
+        llm_models=[],
+        gpu_offers=[],
+        macro_fx_rates=[],
+        digital_asset_quotes=[],
+        rdap_domains=[],
+        spreads=[spread, trap],
+        errors={},
+    )
+    run_partial = ledger.record_snapshot(
+        started_at_utc=_iso(now + timedelta(minutes=15)),
+        prediction_markets=[],
+        orderbooks=[],
+        llm_models=[],
+        gpu_offers=[],
+        macro_fx_rates=[],
+        digital_asset_quotes=[],
+        rdap_domains=[],
+        spreads=[],
+        errors={"vastai_offers": "TimeoutError: proxy stall"},
+    )
+
+    assert run_ok.status == "ok"
+    assert run_partial.status == "partial_ok"
+    assert ledger.get_latest_run()["run_id"] == run_partial.run_id
+    assert ledger.get_latest_ok_run()["run_id"] == run_ok.run_id
+    assert ledger.get_run_status_counts() == {"total_runs": 2, "ok_runs": 1, "partial_ok_runs": 1}
+
+    # Default prefer_ok=True preserves complete spreads, traps & venue counts
+    assert len(ledger.query_latest_spreads()) == 1
+    assert len(ledger.query_latest_traps()) == 1
+    assert ledger.query_latest_counts_by_venue()["run_id"] == run_ok.run_id
+    assert ledger.query_latest_counts_by_venue()["prediction_markets_by_venue"]["polymarket"] == 1
+
+    # Explicit prefer_ok=False inspects raw trailing partial_ok run
+    assert ledger.query_latest_spreads(prefer_ok=False) == []
+    assert ledger.query_latest_traps(prefer_ok=False) == []
+
+    # Deep hash chain remains valid and strictly anchored on the latest chain head (run_partial)
+    chain = ledger.verify_hash_chain()
+    assert chain["chain_valid"] is True
+    assert chain["total_runs"] == 2
+    assert chain["head_sha256"] == run_partial.snapshot_sha256

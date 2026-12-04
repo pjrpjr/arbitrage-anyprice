@@ -39,12 +39,16 @@ def generate_report(
     if latest is None:
         raise RuntimeError(f"No poll_runs found in {db_path}")
 
-    runs = ledger.list_runs(limit=100)
-    latest_run = runs[0]
-    counts = latest_run["counts"]
-    venue_breakdown = ledger.query_latest_counts_by_venue()
-    spreads = ledger.query_latest_spreads(limit=50)
-    traps = ledger.query_latest_traps(limit=50)
+    display = ledger.get_latest_ok_run() or latest
+    latest_run = ledger.parse_run_row(latest)
+    display_run = ledger.parse_run_row(display)
+    assert latest_run is not None and display_run is not None
+    status_counts = ledger.get_run_status_counts()
+
+    counts = display_run["counts"]
+    venue_breakdown = ledger.query_latest_counts_by_venue(prefer_ok=True)
+    spreads = ledger.query_latest_spreads(limit=50, prefer_ok=True)
+    traps = ledger.query_latest_traps(limit=50, prefer_ok=True)
     backtest = compute_spread_decay_backtest(ledger)
     csv_text = export_backtest_csv(ledger)
 
@@ -55,11 +59,11 @@ def generate_report(
             WHERE run_id = ? AND metric_type = 'RISK_FREE_RATE'
             ORDER BY id DESC LIMIT 1
             """,
-            (latest["run_id"],),
+            (display_run["run_id"],),
         ).fetchone()
         rdap_rows = conn.execute(
             "SELECT domain, registrar, expiration_date_utc, days_to_expiry FROM rdap_domains WHERE run_id = ? ORDER BY domain",
-            (latest["run_id"],),
+            (display_run["run_id"],),
         ).fetchall()
 
     rfr_str = (
@@ -81,9 +85,9 @@ def generate_report(
         "# Arbitrage-AnyPrice — Reproducible Cross-Market Inefficiency & Compute-Arbitrage Report",
         "",
         f"- **Generated UTC**: `{utc_now_iso()}`",
-        f"- **Latest Poll Run ID**: `{latest_run['run_id']}` (`status={latest_run['status']}`, `errors={len(latest_run['errors'])}`)",
-        f"- **Snapshot Completed UTC**: `{latest_run['completed_at_utc']}`",
-        f"- **SQLite WAL Chain Runs**: `{chain['total_runs']}` (capture span: `{backtest['capture_span_hours']:.4f}h`, `chain_valid={chain['chain_valid']}`)",
+        f"- **Latest Chain Head Run ID**: `{latest_run['run_id']}` (`status={latest_run['status']}`, `errors={len(latest_run['errors'])}`, completed `{latest_run['completed_at_utc']}`)",
+        f"- **Display Complete Snapshot Run ID**: `{display_run['run_id']}` (`status={display_run['status']}`, completed `{display_run['completed_at_utc']}`)",
+        f"- **SQLite WAL Chain Runs**: `{chain['total_runs']}` (`ok={status_counts['ok_runs']}`, `partial_ok={status_counts['partial_ok_runs']}`, capture span: `{backtest['capture_span_hours']:.4f}h`, `chain_valid={chain['chain_valid']}`)",
         f"- **Deep SHA-256 Chain Head**: `{chain['head_sha256']}`",
         f"- **Live Risk-Free Carry Benchmark**: {rfr_str}",
         "- **Compliance Posture**: Strictly read-only quantitative analytics (`$0` client custody, zero automated trading).",
@@ -174,7 +178,11 @@ def generate_report(
         "generated_at_utc": utc_now_iso(),
         "latest_run_id": latest_run["run_id"],
         "latest_completed_at_utc": latest_run["completed_at_utc"],
+        "display_run_id": display_run["run_id"],
+        "display_completed_at_utc": display_run["completed_at_utc"],
         "total_runs": chain["total_runs"],
+        "ok_runs": status_counts["ok_runs"],
+        "partial_ok_runs": status_counts["partial_ok_runs"],
         "capture_span_hours": backtest["capture_span_hours"],
         "head_sha256": chain["head_sha256"],
         "chain_valid": chain["chain_valid"],

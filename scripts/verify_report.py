@@ -55,7 +55,7 @@ def verify_sqlite_deep_chain(db_path: Path) -> dict[str, Any]:
     try:
         jmode = str(conn.execute("PRAGMA journal_mode;").fetchone()[0]).lower()
         runs = conn.execute(
-            "SELECT run_id, started_at_utc, completed_at_utc, prev_sha256, snapshot_sha256 FROM poll_runs ORDER BY rowid ASC"
+            "SELECT run_id, started_at_utc, completed_at_utc, status, prev_sha256, snapshot_sha256 FROM poll_runs ORDER BY rowid ASC"
         ).fetchall()
         if not runs:
             return {"ok": False, "error": "No poll_runs recorded in ledger."}
@@ -158,37 +158,42 @@ def verify_sqlite_deep_chain(db_path: Path) -> dict[str, Any]:
             expected_prev = str(row["snapshot_sha256"])
 
         latest_run_id = str(runs[-1]["run_id"])
-        pm_count = conn.execute("SELECT COUNT(*) FROM prediction_markets WHERE run_id = ?", (latest_run_id,)).fetchone()[0]
-        llm_count = conn.execute("SELECT COUNT(*) FROM llm_models WHERE run_id = ?", (latest_run_id,)).fetchone()[0]
-        gpu_count = conn.execute("SELECT COUNT(*) FROM gpu_offers WHERE run_id = ?", (latest_run_id,)).fetchone()[0]
+        ok_runs = [r for r in runs if str(r["status"]) == "ok"]
+        partial_ok_runs = [r for r in runs if str(r["status"]) == "partial_ok"]
+        display_run_id = str(ok_runs[-1]["run_id"]) if ok_runs else latest_run_id
+
+        pm_count = conn.execute("SELECT COUNT(*) FROM prediction_markets WHERE run_id = ?", (display_run_id,)).fetchone()[0]
+        llm_count = conn.execute("SELECT COUNT(*) FROM llm_models WHERE run_id = ?", (display_run_id,)).fetchone()[0]
+        gpu_count = conn.execute("SELECT COUNT(*) FROM gpu_offers WHERE run_id = ?", (display_run_id,)).fetchone()[0]
         fx_types = {
             r[0]
-            for r in conn.execute("SELECT DISTINCT metric_type FROM macro_fx_rates WHERE run_id = ?", (latest_run_id,)).fetchall()
+            for r in conn.execute("SELECT DISTINCT metric_type FROM macro_fx_rates WHERE run_id = ?", (display_run_id,)).fetchall()
         }
 
-        # Anti-phantom reality audit on latest spread_opportunities
+        # Anti-phantom reality audit on BOTH latest complete ('ok') run AND trailing chain head run
         phantom_issues: list[str] = []
-        for s in conn.execute(
-            "SELECT arena, opportunity_key, venue_a, venue_b, instrument_a, instrument_b, net_edge_pct, executable_notional_usd FROM spread_opportunities WHERE run_id = ?",
-            (latest_run_id,),
-        ).fetchall():
-            if not math.isfinite(s["net_edge_pct"]) or s["net_edge_pct"] <= 0.0:
-                phantom_issues.append(f"non-positive/non-finite spread: {s['opportunity_key']}")
-            if s["arena"] == "prediction_cross_venue" and (
-                str(s["venue_a"]).lower() in {"manifold", "metaculus"} or str(s["venue_b"]).lower() in {"manifold", "metaculus"}
-            ):
-                phantom_issues.append(f"play-money leak: {s['opportunity_key']}")
-            if ":free" in str(s["instrument_b"]).lower() or "aion-labs/" in str(s["instrument_b"]).lower():
-                phantom_issues.append(f"compute leak: {s['instrument_b']}")
-            if s["arena"] == "compute_spot_vs_hyperscaler" and ":spot:" in str(s["opportunity_key"]).lower():
-                phantom_issues.append(f"azure spot baseline leak: {s['opportunity_key']}")
+        for check_rid in dict.fromkeys((display_run_id, latest_run_id)):
+            for s in conn.execute(
+                "SELECT arena, opportunity_key, venue_a, venue_b, instrument_a, instrument_b, net_edge_pct, executable_notional_usd FROM spread_opportunities WHERE run_id = ?",
+                (check_rid,),
+            ).fetchall():
+                if not math.isfinite(s["net_edge_pct"]) or s["net_edge_pct"] <= 0.0:
+                    phantom_issues.append(f"{check_rid}: non-positive/non-finite spread: {s['opportunity_key']}")
+                if s["arena"] == "prediction_cross_venue" and (
+                    str(s["venue_a"]).lower() in {"manifold", "metaculus"} or str(s["venue_b"]).lower() in {"manifold", "metaculus"}
+                ):
+                    phantom_issues.append(f"{check_rid}: play-money leak: {s['opportunity_key']}")
+                if ":free" in str(s["instrument_b"]).lower() or "aion-labs/" in str(s["instrument_b"]).lower():
+                    phantom_issues.append(f"{check_rid}: compute leak: {s['instrument_b']}")
+                if s["arena"] == "compute_spot_vs_hyperscaler" and ":spot:" in str(s["opportunity_key"]).lower():
+                    phantom_issues.append(f"{check_rid}: azure spot baseline leak: {s['opportunity_key']}")
 
-        bad_a4000 = conn.execute(
-            "SELECT COUNT(*) FROM gpu_offers WHERE run_id = ? AND UPPER(gpu_name) LIKE '%A4000%' AND gpu_normalized = 'A40'",
-            (latest_run_id,),
-        ).fetchone()[0]
-        if bad_a4000 > 0:
-            phantom_issues.append(f"RTX A4000 misnormalized as A40 ({bad_a4000} rows)")
+            bad_a4000 = conn.execute(
+                "SELECT COUNT(*) FROM gpu_offers WHERE run_id = ? AND UPPER(gpu_name) LIKE '%A4000%' AND gpu_normalized = 'A40'",
+                (check_rid,),
+            ).fetchone()[0]
+            if bad_a4000 > 0:
+                phantom_issues.append(f"{check_rid}: RTX A4000 misnormalized as A40 ({bad_a4000} rows)")
 
         volume_issues: list[str] = []
         if pm_count < 500:
@@ -204,7 +209,10 @@ def verify_sqlite_deep_chain(db_path: Path) -> dict[str, Any]:
             "ok": not broken and not phantom_issues and not volume_issues and jmode == "wal",
             "journal_mode": jmode,
             "total_runs": len(runs),
+            "ok_runs": len(ok_runs),
+            "partial_ok_runs": len(partial_ok_runs),
             "latest_run_id": latest_run_id,
+            "display_run_id": display_run_id,
             "head_sha256": expected_prev,
             "all_run_hashes": sorted(all_hashes),
             "broken_links": broken,

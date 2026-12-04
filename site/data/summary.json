@@ -1,64 +1,98 @@
 {
-  "capture_span_hours": 11.4253,
-  "exported_at_utc": "2026-12-04T12:26:34Z",
+  "capture_span_hours": 12.0872,
+  "display_run": {
+    "completed_at_utc": "2026-12-04T12:53:35Z",
+    "counts": {
+      "digital_asset_quotes": 20,
+      "gpu_offers": 483,
+      "llm_models": 469,
+      "macro_fx_rates": 30,
+      "prediction_markets": 2308,
+      "prediction_orderbooks": 48,
+      "quarantined_traps": 21,
+      "rdap_domains": 3,
+      "spread_opportunities": 25
+    },
+    "errors": {},
+    "prev_sha256": "4cddeefbfcff66abe482066fae8347928cb399accb6d211e8c32f4dac52f4c29",
+    "run_id": "run-1956276f55e3",
+    "snapshot_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
+    "started_at_utc": "2026-12-04T12:51:08Z",
+    "status": "ok"
+  },
+  "display_run_id": "run-1956276f55e3",
+  "exported_at_utc": "2026-12-04T12:57:31Z",
   "has_snapshot": true,
   "hash_chain": {
     "broken_links": [],
     "chain_valid": true,
-    "head_sha256": "f1e4ef74c9257eec3fab907891efc736959fda2454deff62fd02a9fdb4b5e37d",
-    "total_runs": 40
+    "head_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
+    "total_runs": 42
   },
   "latest_run": {
-    "completed_at_utc": "2026-12-04T12:13:52Z",
+    "completed_at_utc": "2026-12-04T12:53:35Z",
     "counts": {
-      "digital_asset_quotes": 0,
-      "gpu_offers": 42,
-      "llm_models": 468,
-      "macro_fx_rates": 29,
-      "prediction_markets": 1436,
-      "prediction_orderbooks": 14,
-      "quarantined_traps": 0,
-      "rdap_domains": 0,
-      "spread_opportunities": 7
+      "digital_asset_quotes": 20,
+      "gpu_offers": 483,
+      "llm_models": 469,
+      "macro_fx_rates": 30,
+      "prediction_markets": 2308,
+      "prediction_orderbooks": 48,
+      "quarantined_traps": 21,
+      "rdap_domains": 3,
+      "spread_opportunities": 25
     },
-    "errors": {
-      "digital_assets": "TimeoutError: ",
-      "fred_dff": "TimeoutError: ",
-      "polymarket_markets": "TimeoutError: ",
-      "vastai_offers": "TimeoutError: "
-    },
-    "prev_sha256": "7dcf78151cc08ef7ba8fae9fdf678848fe8a4409a56e89e67b233dfb919b43b5",
-    "run_id": "run-8e7562dc4ba6",
-    "snapshot_sha256": "f1e4ef74c9257eec3fab907891efc736959fda2454deff62fd02a9fdb4b5e37d",
-    "started_at_utc": "2026-12-04T12:06:48Z",
-    "status": "partial_ok"
+    "errors": {},
+    "prev_sha256": "4cddeefbfcff66abe482066fae8347928cb399accb6d211e8c32f4dac52f4c29",
+    "run_id": "run-1956276f55e3",
+    "snapshot_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
+    "started_at_utc": "2026-12-04T12:51:08Z",
+    "status": "ok"
   },
+  "ok_runs": 31,
+  "partial_ok_runs": 11,
   "posture": "Strictly read-only market analytics; $0 custody; zero automated order execution.",
   "recent_runs_count": 20,
-  "risk_free_rate": null,
+  "risk_free_rate": {
+    "as_of_date": "2026-12-02",
+    "rate": 3.89,
+    "source": "nyfed_effr"
+  },
   "service": "Arbitrage-AnyPrice",
   "venue_breakdown": {
-    "digital_assets_by_venue": {},
-    "gpu_offers_by_provider": {
-      "runpod": 42
+    "digital_assets_by_venue": {
+      "coinbase": 5,
+      "coingecko": 8,
+      "kraken": 7
     },
-    "llm_models_open_weight": 171,
-    "llm_models_total": 468,
+    "gpu_offers_by_provider": {
+      "azure": 58,
+      "runpod": 26,
+      "vastai": 399
+    },
+    "llm_models_open_weight": 172,
+    "llm_models_total": 469,
     "macro_fx_by_source": [
       {
         "cnt": 29,
         "metric_type": "FX",
         "source": "frankfurter"
+      },
+      {
+        "cnt": 1,
+        "metric_type": "RISK_FREE_RATE",
+        "source": "nyfed_effr"
       }
     ],
     "prediction_markets_by_venue": {
-      "kalshi": 1216,
+      "kalshi": 1588,
       "manifold": 200,
-      "metaculus": 20
+      "metaculus": 20,
+      "polymarket": 500
     },
-    "prediction_orderbooks": 14,
-    "rdap_domains": 0,
-    "run_id": "run-8e7562dc4ba6"
+    "prediction_orderbooks": 48,
+    "rdap_domains": 3,
+    "run_id": "run-1956276f55e3"
   },
   "version": "0.2.0"
 }

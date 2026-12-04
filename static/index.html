@@ -401,9 +401,12 @@ GET /api/v1/x402/spreads   # returns HTTP 402 manifest without X-PAYMENT</pre>
 
     function renderSummary(summary, backtest) {
       const latest = summary.latest_run || {};
-      const counts = latest.counts || {};
+      const display = summary.display_run || latest;
+      const counts = display.counts || latest.counts || {};
       const chain = summary.hash_chain || {};
       const rfr = summary.risk_free_rate || null;
+      const okRuns = summary.ok_runs;
+      const partialRuns = summary.partial_ok_runs;
 
       const hashBar = document.getElementById("hash-bar");
       clearNode(hashBar);
@@ -411,19 +414,24 @@ GET /api/v1/x402/spreads   # returns HTTP 402 manifest without X-PAYMENT</pre>
       hashBar.appendChild(el("span", chain.chain_valid ? "pos" : "neg", String(Boolean(chain.chain_valid))));
       hashBar.appendChild(document.createTextNode(" · "));
       hashBar.appendChild(el("strong", "", "Runs: "));
-      hashBar.appendChild(document.createTextNode(String(chain.total_runs ?? 0)));
+      const runsLabel = (okRuns !== undefined && partialRuns !== undefined)
+        ? String(chain.total_runs ?? 0) + " (" + String(okRuns) + " ok / " + String(partialRuns) + " partial_ok)"
+        : String(chain.total_runs ?? 0);
+      hashBar.appendChild(document.createTextNode(runsLabel));
       hashBar.appendChild(document.createTextNode(" · "));
       hashBar.appendChild(el("strong", "", "Span: "));
       hashBar.appendChild(document.createTextNode(Number(backtest.capture_span_hours || 0).toFixed(2) + "h"));
       hashBar.appendChild(document.createTextNode(" · "));
-      hashBar.appendChild(el("strong", "", "Run ID: "));
-      hashBar.appendChild(document.createTextNode(String(latest.run_id || "none")));
-      hashBar.appendChild(document.createTextNode(" · "));
-      hashBar.appendChild(el("strong", "", "Captured UTC: "));
-      hashBar.appendChild(document.createTextNode(String(latest.completed_at_utc || "n/a")));
+      hashBar.appendChild(el("strong", "", "Display Snapshot: "));
+      hashBar.appendChild(document.createTextNode(String(display.run_id || "none") + " (" + String(display.completed_at_utc || "n/a") + ")"));
+      if (latest.run_id && display.run_id && latest.run_id !== display.run_id) {
+        hashBar.appendChild(document.createTextNode(" · "));
+        hashBar.appendChild(el("strong", "", "Chain Head: "));
+        hashBar.appendChild(document.createTextNode(String(latest.run_id) + " [" + String(latest.status || "") + "]"));
+      }
       hashBar.appendChild(document.createTextNode(" · "));
       hashBar.appendChild(el("strong", "", "Head SHA-256: "));
-      hashBar.appendChild(el("code", "", String(latest.snapshot_sha256 || "n/a")));
+      hashBar.appendChild(el("code", "", String(chain.head_sha256 || latest.snapshot_sha256 || "n/a")));
 
       const kpiGrid = document.getElementById("kpi-grid");
       clearNode(kpiGrid);

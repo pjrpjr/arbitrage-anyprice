@@ -278,6 +278,41 @@ class SnapshotLedger:
             ).fetchone()
         return dict(row) if row else None
 
+    def get_latest_ok_run(self) -> dict[str, Any] | None:
+        """Return the most recent complete ('ok') poll run, falling back to latest run if none exist."""
+        with self.connection() as conn:
+            row = conn.execute(
+                "SELECT * FROM poll_runs WHERE status = 'ok' ORDER BY rowid DESC LIMIT 1"
+            ).fetchone()
+        if row:
+            return dict(row)
+        return self.get_latest_run()
+
+    def get_run_status_counts(self) -> dict[str, int]:
+        """Return exact counts of total, 'ok', and 'partial_ok' poll runs for honest uptime reporting."""
+        with self.connection() as conn:
+            rows = conn.execute(
+                "SELECT status, COUNT(*) AS cnt FROM poll_runs GROUP BY status"
+            ).fetchall()
+        counts_by_status = {str(r["status"]): int(r["cnt"]) for r in rows}
+        total = sum(counts_by_status.values())
+        return {
+            "total_runs": total,
+            "ok_runs": counts_by_status.get("ok", 0),
+            "partial_ok_runs": counts_by_status.get("partial_ok", 0),
+        }
+
+    @staticmethod
+    def parse_run_row(row: dict[str, Any] | None) -> dict[str, Any] | None:
+        if row is None:
+            return None
+        item = dict(row)
+        if "counts_json" in item:
+            item["counts"] = json.loads(item.pop("counts_json"))
+        if "errors_json" in item:
+            item["errors"] = json.loads(item.pop("errors_json"))
+        return item
+
     def get_prev_sha256(self) -> str:
         latest = self.get_latest_run()
         return str(latest["snapshot_sha256"]) if latest else GENESIS_HASH
@@ -832,11 +867,17 @@ class SnapshotLedger:
             result.append(item)
         return result
 
-    def query_latest_spreads(self, arena: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
-        latest = self.get_latest_run()
-        if not latest:
+    def query_latest_spreads(
+        self,
+        arena: str | None = None,
+        limit: int = 100,
+        *,
+        prefer_ok: bool = True,
+    ) -> list[dict[str, Any]]:
+        target = self.get_latest_ok_run() if prefer_ok else self.get_latest_run()
+        if not target:
             return []
-        run_id = latest["run_id"]
+        run_id = target["run_id"]
         with self.connection() as conn:
             if arena:
                 rows = conn.execute(
@@ -863,11 +904,17 @@ class SnapshotLedger:
             out.append(item)
         return out
 
-    def query_latest_traps(self, arena: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
-        latest = self.get_latest_run()
-        if not latest:
+    def query_latest_traps(
+        self,
+        arena: str | None = None,
+        limit: int = 100,
+        *,
+        prefer_ok: bool = True,
+    ) -> list[dict[str, Any]]:
+        target = self.get_latest_ok_run() if prefer_ok else self.get_latest_run()
+        if not target:
             return []
-        run_id = latest["run_id"]
+        run_id = target["run_id"]
         with self.connection() as conn:
             if arena:
                 rows = conn.execute(
@@ -895,11 +942,11 @@ class SnapshotLedger:
             out.append(item)
         return out
 
-    def query_latest_counts_by_venue(self) -> dict[str, Any]:
-        latest = self.get_latest_run()
-        if not latest:
+    def query_latest_counts_by_venue(self, *, prefer_ok: bool = True) -> dict[str, Any]:
+        target = self.get_latest_ok_run() if prefer_ok else self.get_latest_run()
+        if not target:
             return {}
-        run_id = latest["run_id"]
+        run_id = target["run_id"]
         with self.connection() as conn:
             pm_rows = conn.execute(
                 "SELECT venue, COUNT(*) as cnt FROM prediction_markets WHERE run_id = ? GROUP BY venue",
