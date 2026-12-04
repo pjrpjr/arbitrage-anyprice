@@ -1,16 +1,16 @@
 {
   "chain_valid": true,
-  "exported_at_utc": "2026-12-04T09:48:08Z",
+  "exported_at_utc": "2026-12-04T12:26:34Z",
   "file_sha256": {
-    "data/backtest.json": "9c65b948fc2bc569259b62ffadb3e775975b3662b5a6958607c80aefbc262c7f",
-    "data/backtest_audit.csv": "39d3d01ebfaf0f22c15f78c6a896dd5f66140f217cd78aace7128393f55f7b03",
-    "data/spreads.json": "abba777afe447fe7d3c85f8808f94b8b034d1c4dba1b11e936e8fa4dfe474c20",
-    "data/summary.json": "42b2cc09036dbf0c8d42206abb78171609f0f31744f267b92c74eb4ef4c62bcb",
-    "data/traps.json": "c0cbd7c54108ccbd96ab7d07775fbbc57ab68981583b3c3d1889829060231a13",
+    "data/backtest.json": "1ace3766d1e2e3ba37d405ca523ceedf96733b7d75027d32abd48c6593f5c9a2",
+    "data/backtest_audit.csv": "e1c2be278d7ae838cfb2ef30112fec9daabd15286340be2afa45d03224af8f6d",
+    "data/spreads.json": "1e328bce439a74463ad17e2226486ffe37377873299edd7b703377963a8bd299",
+    "data/summary.json": "a44cade67b5fc5aadda3ca88b394a3983b5e019187dcf81016dd5ca7152d49f3",
+    "data/traps.json": "80a734cd2e4586c06dd4f4c2615160b7bccc5b9b2f434de29f7806e90d266fcf",
     "index.html": "d8e6cf4f6abd241415d723f22a6831ebbbb44f52d16a69ccd473a9f936a32403"
   },
-  "head_sha256": "ca847b4e7d002747a72dbc81b9f2f0b0b5f524b416515a2b664eaf901f581354",
-  "latest_run_id": "run-1f47a583f5cd",
+  "head_sha256": "f1e4ef74c9257eec3fab907891efc736959fda2454deff62fd02a9fdb4b5e37d",
+  "latest_run_id": "run-8e7562dc4ba6",
   "service": "Arbitrage-AnyPrice",
-  "total_runs": 32
+  "total_runs": 40
 }

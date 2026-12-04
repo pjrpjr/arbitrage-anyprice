@@ -1,51 +1,46 @@
 {
-  "capture_span_hours": 8.6903,
-  "exported_at_utc": "2026-12-04T09:48:08Z",
+  "capture_span_hours": 11.4253,
+  "exported_at_utc": "2026-12-04T12:26:34Z",
   "has_snapshot": true,
   "hash_chain": {
     "broken_links": [],
     "chain_valid": true,
-    "head_sha256": "ca847b4e7d002747a72dbc81b9f2f0b0b5f524b416515a2b664eaf901f581354",
-    "total_runs": 32
+    "head_sha256": "f1e4ef74c9257eec3fab907891efc736959fda2454deff62fd02a9fdb4b5e37d",
+    "total_runs": 40
   },
   "latest_run": {
-    "completed_at_utc": "2026-12-04T09:29:46Z",
+    "completed_at_utc": "2026-12-04T12:13:52Z",
     "counts": {
-      "digital_asset_quotes": 20,
-      "gpu_offers": 496,
+      "digital_asset_quotes": 0,
+      "gpu_offers": 42,
       "llm_models": 468,
-      "macro_fx_rates": 30,
-      "prediction_markets": 2370,
-      "prediction_orderbooks": 48,
-      "quarantined_traps": 23,
-      "rdap_domains": 3,
-      "spread_opportunities": 26
+      "macro_fx_rates": 29,
+      "prediction_markets": 1436,
+      "prediction_orderbooks": 14,
+      "quarantined_traps": 0,
+      "rdap_domains": 0,
+      "spread_opportunities": 7
     },
-    "errors": {},
-    "prev_sha256": "8807d0fbf64f754571550817c78b18abf3b5962f26278c16dc1bfc8d16493e6e",
-    "run_id": "run-1f47a583f5cd",
-    "snapshot_sha256": "ca847b4e7d002747a72dbc81b9f2f0b0b5f524b416515a2b664eaf901f581354",
-    "started_at_utc": "2026-12-04T09:29:05Z",
-    "status": "ok"
+    "errors": {
+      "digital_assets": "TimeoutError: ",
+      "fred_dff": "TimeoutError: ",
+      "polymarket_markets": "TimeoutError: ",
+      "vastai_offers": "TimeoutError: "
+    },
+    "prev_sha256": "7dcf78151cc08ef7ba8fae9fdf678848fe8a4409a56e89e67b233dfb919b43b5",
+    "run_id": "run-8e7562dc4ba6",
+    "snapshot_sha256": "f1e4ef74c9257eec3fab907891efc736959fda2454deff62fd02a9fdb4b5e37d",
+    "started_at_utc": "2026-12-04T12:06:48Z",
+    "status": "partial_ok"
   },
   "posture": "Strictly read-only market analytics; $0 custody; zero automated order execution.",
   "recent_runs_count": 20,
-  "risk_free_rate": {
-    "as_of_date": "2026-12-02",
-    "rate": 3.89,
-    "source": "nyfed_effr"
-  },
+  "risk_free_rate": null,
   "service": "Arbitrage-AnyPrice",
   "venue_breakdown": {
-    "digital_assets_by_venue": {
-      "coinbase": 5,
-      "coingecko": 8,
-      "kraken": 7
-    },
+    "digital_assets_by_venue": {},
     "gpu_offers_by_provider": {
-      "azure": 58,
-      "runpod": 39,
-      "vastai": 399
+      "runpod": 42
     },
     "llm_models_open_weight": 171,
     "llm_models_total": 468,
@@ -54,22 +49,16 @@
         "cnt": 29,
         "metric_type": "FX",
         "source": "frankfurter"
-      },
-      {
-        "cnt": 1,
-        "metric_type": "RISK_FREE_RATE",
-        "source": "nyfed_effr"
       }
     ],
     "prediction_markets_by_venue": {
-      "kalshi": 1650,
+      "kalshi": 1216,
       "manifold": 200,
-      "metaculus": 20,
-      "polymarket": 500
+      "metaculus": 20
     },
-    "prediction_orderbooks": 48,
-    "rdap_domains": 3,
-    "run_id": "run-1f47a583f5cd"
+    "prediction_orderbooks": 14,
+    "rdap_domains": 0,
+    "run_id": "run-8e7562dc4ba6"
   },
   "version": "0.2.0"
 }

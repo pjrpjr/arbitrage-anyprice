@@ -1,37 +1,37 @@
 {
   "artifacts": {
     "ARBITRAGE_REPORT.md": {
-      "bytes": 9826,
-      "sha256": "b0ab6993d97061d4c96762a1c5320127fb7b46275df141e1474953a03a70b47d"
+      "bytes": 3258,
+      "sha256": "8aac753c7557a0a146842d94f56e41a29e22140f61943cf1bb8311f228f5fa9e"
     },
     "backtest_audit.csv": {
-      "bytes": 70496,
-      "sha256": "39d3d01ebfaf0f22c15f78c6a896dd5f66140f217cd78aace7128393f55f7b03"
+      "bytes": 79737,
+      "sha256": "e1c2be278d7ae838cfb2ef30112fec9daabd15286340be2afa45d03224af8f6d"
     },
     "backtest_audit.json": {
-      "bytes": 174034,
-      "sha256": "9c65b948fc2bc569259b62ffadb3e775975b3662b5a6958607c80aefbc262c7f"
+      "bytes": 197276,
+      "sha256": "1ace3766d1e2e3ba37d405ca523ceedf96733b7d75027d32abd48c6593f5c9a2"
     }
   },
-  "capture_span_hours": 8.6903,
+  "capture_span_hours": 11.4253,
   "chain_valid": true,
   "counts": {
-    "digital_asset_quotes": 20,
-    "gpu_offers": 496,
+    "digital_asset_quotes": 0,
+    "gpu_offers": 42,
     "llm_models": 468,
-    "macro_fx_rates": 30,
-    "prediction_markets": 2370,
-    "prediction_orderbooks": 48,
-    "quarantined_traps": 23,
-    "rdap_domains": 3,
-    "spread_opportunities": 26
+    "macro_fx_rates": 29,
+    "prediction_markets": 1436,
+    "prediction_orderbooks": 14,
+    "quarantined_traps": 0,
+    "rdap_domains": 0,
+    "spread_opportunities": 7
   },
-  "generated_at_utc": "2026-12-04T09:48:06Z",
-  "head_sha256": "ca847b4e7d002747a72dbc81b9f2f0b0b5f524b416515a2b664eaf901f581354",
-  "latest_completed_at_utc": "2026-12-04T09:29:46Z",
-  "latest_run_id": "run-1f47a583f5cd",
-  "ledger_sha256_at_export": "c8dc47d4528da5ee5f9db1e7c9f0f676441f73c71664275349aa239d35935951",
+  "generated_at_utc": "2026-12-04T12:26:32Z",
+  "head_sha256": "f1e4ef74c9257eec3fab907891efc736959fda2454deff62fd02a9fdb4b5e37d",
+  "latest_completed_at_utc": "2026-12-04T12:13:52Z",
+  "latest_run_id": "run-8e7562dc4ba6",
+  "ledger_sha256_at_export": "4261cedfbc41ae7e1aabea0a1ed354a5988f918f3bd06ba9ea1b18d4ddf72a4f",
   "schema_version": "1.0",
   "service": "Arbitrage-AnyPrice",
-  "total_runs": 32
+  "total_runs": 40
 }
