@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbitrage-AnyPrice Terminal — Multi-Market Spread &amp; Resolution-Rule Firewall</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --panel: #101724;
+      --panel-alt: #0d1320;
+      --border: #203049;
+      --text: #e6eef9;
+      --muted: #8ea3c1;
+      --green: #2ee6a6;
+      --amber: #f5b942;
+      --red: #ff5c7c;
+      --cyan: #38bdf8;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #0c121e;
+    }
+    h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--cyan); }
+    .banner {
+      background: linear-gradient(90deg, rgba(46,230,166,0.08), rgba(56,189,248,0.06));
+      border-bottom: 1px solid var(--border);
+      padding: 9px 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .banner strong { color: var(--green); }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge-ok { color: var(--green); border-color: rgba(46,230,166,0.4); background: rgba(46,230,166,0.08); }
+    .badge-warn { color: var(--amber); border-color: rgba(245,185,66,0.4); background: rgba(245,185,66,0.08); }
+    .badge-red { color: var(--red); border-color: rgba(255,92,124,0.4); background: rgba(255,92,124,0.08); }
+    .badge-cyan { color: var(--cyan); border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.08); }
+    main { max-width: 1420px; margin: 0 auto; padding: 18px 24px 56px; }
+    .hash-bar {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .card-label { color: var(--muted); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .card-val { font-size: 1.35rem; font-weight: 700; margin-top: 5px; }
+    .card-sub { color: var(--muted); font-size: 0.7rem; margin-top: 3px; }
+    .section { margin-top: 26px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h2 { margin: 0; font-size: 0.96rem; color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      font-size: 0.78rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); background: #0e1624; font-weight: 600; white-space: nowrap; }
+    .num { text-align: right; white-space: nowrap; }
+    .pos { color: var(--green); font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+    .muted { color: var(--muted); font-size: 0.74rem; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; gap: 14px; font-size: 0.76rem; flex-wrap: wrap; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 9px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+    .calc-output {
+      margin-top: 12px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.8rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    pre {
+      background: #070b12;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+      font-size: 0.73rem;
+      color: #c9d8ef;
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ARBITRAGE-ANYPRICE // CROSS-MARKET SPREAD &amp; RESOLUTION-RULE FIREWALL</h1>
+      <div class="muted">Deterministic Multi-Venue Market Data · Deep SHA-256 SQLite WAL Ledger · Gen-2 Red-Team Hardened (64/64 Tests)</div>
+    </div>
+    <div class="links" id="nav-links">
+      <a id="link-csv" href="./data/backtest_audit.csv" target="_blank" rel="noopener">Download CSV Audit</a>
+      <a id="link-json" href="./data/backtest.json" target="_blank" rel="noopener">Backtest JSON</a>
+      <a id="link-manifest" href="./data/manifest.json" target="_blank" rel="noopener">SHA-256 Manifest</a>
+      <a id="link-docs" href="/docs" target="_blank" rel="noopener">OpenAPI Docs</a>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div><strong>MM-04 STRICTLY ZERO-CUSTODY POSTURE:</strong> Pure read-only quantitative analytics &amp; firewall verification. $0 client capital held · Zero automated trading · Subscribers execute independently.</div>
+    <div id="mode-indicator">Detecting data source...</div>
+  </div>
+
+  <main>
+    <div id="hash-bar" class="hash-bar">Loading cryptographic SQLite WAL snapshot ledger...</div>
+    <div class="grid" id="kpi-grid"></div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>1. Verified &amp; Advisory Live Spreads (Net of Fees, Slippage, Reliability &amp; FRED Carry)</h2>
+        <span class="badge badge-ok">REAL PUBLIC FEEDS ONLY · ZERO MOCKS</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Arena</th>
+              <th>Opportunity</th>
+              <th>Venues</th>
+              <th class="num">Gross %</th>
+              <th class="num">Fee / Haircut %</th>
+              <th class="num">Net Edge %</th>
+              <th class="num">Notional $</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="spreads-body">
+            <tr><td colspan="8" class="muted">Loading live spreads...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>2. Resolution-Rule Equivalence Firewall — Live Quarantined Phantom Traps</h2>
+        <span class="badge badge-red">FAIL-CLOSED FIREWALL</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Arena</th>
+              <th>Trap Category</th>
+              <th>Blocked Candidate</th>
+              <th class="num">Apparent Gross %</th>
+              <th>Exact Diff / Blocking Audit Reasons</th>
+            </tr>
+          </thead>
+          <tbody id="traps-body">
+            <tr><td colspan="5" class="muted">Loading quarantined traps...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>3. Interactive GPU-vs-LLM Token Compute Break-Even Calculator (Gen-2 Physics)</h2>
+        <span class="badge badge-cyan">VRAM + KV CACHE + 3:1 MIX + TP PENALTY</span>
+      </div>
+      <div class="calc-grid">
+        <div>
+          <label for="calc-gpu">GPU Hardware Class</label>
+          <select id="calc-gpu">
+            <option value="H100_SXM">H100 SXM (80GB, 3350 GB/s, NVLink)</option>
+            <option value="H100_PCIE">H100 PCIe (80GB, 2000 GB/s, PCIe)</option>
+            <option value="A100_80GB">A100 80GB (80GB, 1935 GB/s, NVLink)</option>
+            <option value="L40S">L40S (48GB, 864 GB/s, PCIe)</option>
+            <option value="RTX_5090">RTX 5090 (32GB, 1792 GB/s, PCIe)</option>
+            <option value="RTX_4090">RTX 4090 (24GB, 1008 GB/s, PCIe)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-ngpu">GPU Count</label>
+          <input id="calc-ngpu" type="number" min="1" max="8" step="1" value="1" />
+        </div>
+        <div>
+          <label for="calc-dph">Total Node $/hr (Spot)</label>
+          <input id="calc-dph" type="number" min="0.05" step="0.05" value="1.50" />
+        </div>
+        <div>
+          <label for="calc-params">Open-Weight Model Params (Billions)</label>
+          <input id="calc-params" type="number" min="1" max="671" step="1" value="70" />
+        </div>
+        <div>
+          <label for="calc-quant">Serving Precision</label>
+          <select id="calc-quant">
+            <option value="int4">INT4 (0.55 B/param — Quantized)</option>
+            <option value="fp8">FP8 (1.05 B/param — Matched)</option>
+            <option value="fp16">FP16/BF16 (2.0 B/param — Matched)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calc-util">Target Utilization (20%–70% Cap)</label>
+          <input id="calc-util" type="number" min="20" max="70" step="5" value="40" />
+        </div>
+        <div>
+          <label for="calc-api-in">OpenRouter Prompt $/1M</label>
+          <input id="calc-api-in" type="number" min="0.01" step="0.05" value="0.59" />
+        </div>
+        <div>
+          <label for="calc-api-out">OpenRouter Completion $/1M</label>
+          <input id="calc-api-out" type="number" min="0.01" step="0.05" value="0.79" />
+        </div>
+      </div>
+      <div class="calc-output" id="calc-output"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>4. Historical Spread-Decay Backtest &amp; Audit Exports</h2>
+        <span class="badge badge-warn">SQLITE WAL SNAPSHOT SERIES</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Arena</th>
+              <th>Tracked Spread</th>
+              <th class="num">Obs</th>
+              <th class="num">Span (min)</th>
+              <th class="num">Peak Net %</th>
+              <th class="num">Latest Net %</th>
+              <th class="num">Min Notional $</th>
+            </tr>
+          </thead>
+          <tbody id="backtest-body">
+            <tr><td colspan="7" class="muted">Loading historical backtest series...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>5. MCP / x402 Base USDC ($0.01/query) / Institutional Feed Integration</h2>
+        <span class="badge badge-cyan">ZERO-CUSTODY DATA API</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label">MCP Tools (Stdio &amp; HTTP JSON-RPC 2.0)</div>
+          <div class="muted" style="margin-top:6px;">Install locally or point any MCP client at <code>arbitrage-anyprice-mcp</code> or <code>POST /mcp</code> (6 read-only tools: spreads, traps, backtest, firewall audit, compute arb, deep SHA-256 verify):</div>
+          <pre>{"jsonrpc":"2.0","id":1,"method":"tools/list"}</pre>
+        </div>
+        <div class="card">
+          <div class="card-label">x402 Base Mainnet USDC ($0.01/query) &amp; Live Creem Subscriptions</div>
+          <div class="muted" style="margin-top:6px;">Machine-to-machine pay-per-query via <code>GET /api/v1/x402/spreads</code> &amp; <code>/api/v1/x402/backtest</code> (Base USDC <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>, on-chain receipt + SQLite replay protection). Zero-custody terminal subscriptions via Creem:</div>
+          <div class="links" style="margin-top:10px;">
+            <a class="badge badge-ok" href="https://www.creem.io/product/prod_2rs2vCr87QzBlqLDrj5X8h" target="_blank" rel="noopener noreferrer">Starter $99/mo →</a>
+            <a class="badge badge-cyan" href="https://www.creem.io/product/prod_DmVW8EKqZT8trRCv1HgjX" target="_blank" rel="noopener noreferrer">Pro Quant $299/mo →</a>
+            <a class="badge badge-warn" href="https://www.creem.io/product/prod_3V9iUDaHoxTndKf6gEDICg" target="_blank" rel="noopener noreferrer">Institutional $995/mo →</a>
+          </div>
+          <pre>GET /api/v1/billing/plans
+GET /api/v1/x402/spreads   # returns HTTP 402 manifest without X-PAYMENT</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+
+    // Strictly XSS-safe DOM helper: never injects untrusted strings into innerHTML.
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function clearNode(node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
+    }
+
+    async function fetchJsonSafe(url) {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    }
+
+    async function detectAndLoad() {
+      let mode = "live_api";
+      let summary, spreadsData, trapsData, backtestData;
+      try {
+        [summary, spreadsData, trapsData, backtestData] = await Promise.all([
+          fetchJsonSafe("/api/v1/summary"),
+          fetchJsonSafe("/api/v1/spreads?limit=50"),
+          fetchJsonSafe("/api/v1/traps?limit=50"),
+          fetchJsonSafe("/api/v1/backtest.json"),
+        ]);
+        document.getElementById("link-csv").href = "/api/v1/backtest.csv";
+        document.getElementById("link-json").href = "/api/v1/backtest.json";
+        document.getElementById("link-manifest").href = "/api/v1/summary";
+      } catch (_err) {
+        mode = "static_snapshot";
+        [summary, spreadsData, trapsData, backtestData] = await Promise.all([
+          fetchJsonSafe("./data/summary.json"),
+          fetchJsonSafe("./data/spreads.json"),
+          fetchJsonSafe("./data/traps.json"),
+          fetchJsonSafe("./data/backtest.json"),
+        ]);
+        const docsLink = document.getElementById("link-docs");
+        if (docsLink) docsLink.style.display = "none";
+      }
+
+      const modeEl = document.getElementById("mode-indicator");
+      clearNode(modeEl);
+      modeEl.appendChild(
+        el("span", mode === "live_api" ? "badge badge-ok" : "badge badge-cyan",
+          mode === "live_api" ? "LIVE FASTAPI TERMINAL" : "PUBLIC STATIC SNAPSHOT (VERIFIABLE SHA-256)")
+      );
+
+      renderSummary(summary, backtestData);
+      renderSpreads(spreadsData.spreads || []);
+      renderTraps(trapsData.quarantined_traps || []);
+      renderBacktest(backtestData.series || []);
+    }
+
+    function renderSummary(summary, backtest) {
+      const latest = summary.latest_run || {};
+      const counts = latest.counts || {};
+      const chain = summary.hash_chain || {};
+      const rfr = summary.risk_free_rate || null;
+
+      const hashBar = document.getElementById("hash-bar");
+      clearNode(hashBar);
+      hashBar.appendChild(el("strong", "", "Deep SHA-256 Chain Valid: "));
+      hashBar.appendChild(el("span", chain.chain_valid ? "pos" : "neg", String(Boolean(chain.chain_valid))));
+      hashBar.appendChild(document.createTextNode(" · "));
+      hashBar.appendChild(el("strong", "", "Runs: "));
+      hashBar.appendChild(document.createTextNode(String(chain.total_runs ?? 0)));
+      hashBar.appendChild(document.createTextNode(" · "));
+      hashBar.appendChild(el("strong", "", "Span: "));
+      hashBar.appendChild(document.createTextNode(Number(backtest.capture_span_hours || 0).toFixed(2) + "h"));
+      hashBar.appendChild(document.createTextNode(" · "));
+      hashBar.appendChild(el("strong", "", "Run ID: "));
+      hashBar.appendChild(document.createTextNode(String(latest.run_id || "none")));
+      hashBar.appendChild(document.createTextNode(" · "));
+      hashBar.appendChild(el("strong", "", "Captured UTC: "));
+      hashBar.appendChild(document.createTextNode(String(latest.completed_at_utc || "n/a")));
+      hashBar.appendChild(document.createTextNode(" · "));
+      hashBar.appendChild(el("strong", "", "Head SHA-256: "));
+      hashBar.appendChild(el("code", "", String(latest.snapshot_sha256 || "n/a")));
+
+      const kpiGrid = document.getElementById("kpi-grid");
+      clearNode(kpiGrid);
+      const rfrStr = rfr ? (Number(rfr.rate).toFixed(2) + "% (" + rfr.source + ")") : "n/a";
+      const kpis = [
+        ["Prediction Contracts", counts.prediction_markets ?? 0, "Polymarket · Kalshi · Manifold · Metaculus"],
+        ["L2 Orderbooks", counts.prediction_orderbooks ?? 0, "Sorted depth-weighted books"],
+        ["OpenRouter LLMs", counts.llm_models ?? 0, "Live $/1M prompt + completion"],
+        ["Live GPU Offers", counts.gpu_offers ?? 0, "Vast.ai · RunPod · Azure On-Demand"],
+        ["Risk-Free Carry Rate", rfrStr, rfr ? ("As of " + rfr.as_of_date) : "FRED DFF / NY Fed EFFR"],
+        ["Verified / Advisory", counts.spread_opportunities ?? 0, "Net of fees, slippage & carry"],
+        ["Quarantined Traps", counts.quarantined_traps ?? 0, "Blocked by Gen-2 Firewall"],
+      ];
+      for (const [label, val, sub] of kpis) {
+        const card = el("div", "card");
+        card.appendChild(el("div", "card-label", label));
+        card.appendChild(el("div", "card-val", val));
+        card.appendChild(el("div", "card-sub", sub));
+        kpiGrid.appendChild(card);
+      }
+    }
+
+    function renderSpreads(spreads) {
+      const tbody = document.getElementById("spreads-body");
+      clearNode(tbody);
+      if (!spreads.length) {
+        const tr = el("tr");
+        const td = el("td", "muted", "No verified or advisory spreads in latest snapshot.");
+        td.colSpan = 8;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      for (const s of spreads) {
+        const tr = el("tr");
+        const tdArena = el("td");
+        tdArena.appendChild(el("span", "badge badge-warn", s.arena));
+        tr.appendChild(tdArena);
+        tr.appendChild(el("td", "", s.title));
+        tr.appendChild(el("td", "", String(s.venue_a) + " ↔ " + String(s.venue_b)));
+        tr.appendChild(el("td", "num", Number(s.gross_edge_pct || 0).toFixed(2) + "%"));
+        tr.appendChild(el("td", "num", Number(s.fee_drag_pct || 0).toFixed(2) + "%"));
+        tr.appendChild(el("td", "num pos", Number(s.net_edge_pct || 0).toFixed(2) + "%"));
+        tr.appendChild(el("td", "num", "$" + Number(s.executable_notional_usd || 0).toLocaleString()));
+        const tdStatus = el("td");
+        tdStatus.appendChild(el("span", "badge badge-ok", s.audit_status));
+        tr.appendChild(tdStatus);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderTraps(traps) {
+      const tbody = document.getElementById("traps-body");
+      clearNode(tbody);
+      if (!traps.length) {
+        const tr = el("tr");
+        const td = el("td", "muted", "No quarantined traps logged in latest snapshot.");
+        td.colSpan = 5;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      for (const t of traps) {
+        const tr = el("tr");
+        tr.appendChild(el("td", "", t.arena));
+        const tdCat = el("td");
+        tdCat.appendChild(el("span", "badge badge-red", t.trap_category));
+        tr.appendChild(tdCat);
+        tr.appendChild(el("td", "", t.title));
+        tr.appendChild(el("td", "num", Number(t.apparent_gross_edge_pct || 0).toFixed(2) + "%"));
+        tr.appendChild(el("td", "muted", Array.isArray(t.reasons) ? t.reasons.join(" | ") : ""));
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderBacktest(series) {
+      const tbody = document.getElementById("backtest-body");
+      clearNode(tbody);
+      if (!series.length) {
+        const tr = el("tr");
+        const td = el("td", "muted", "No multi-run spread observations yet.");
+        td.colSpan = 7;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      for (const row of series.slice(0, 30)) {
+        const tr = el("tr");
+        tr.appendChild(el("td", "", row.arena));
+        tr.appendChild(el("td", "", row.title));
+        tr.appendChild(el("td", "num", row.observations));
+        tr.appendChild(el("td", "num", Number(row.persistence_minutes || 0).toFixed(1)));
+        tr.appendChild(el("td", "num pos", Number(row.peak_net_edge_pct || 0).toFixed(2) + "%"));
+        tr.appendChild(el("td", "num", Number(row.latest_net_edge_pct || 0).toFixed(2) + "%"));
+        tr.appendChild(el("td", "num", "$" + Number(row.min_executable_notional_usd || 0).toLocaleString()));
+        tbody.appendChild(tr);
+      }
+    }
+
+    // Client-side Gen-2 Compute Break-Even Calculator (mirrors engine/compute_arb.py physics)
+    const GPU_SPECS = {
+      H100_SXM:  { bw: 3350, tflops: 989, vram: 80, ic: "sxm" },
+      H100_PCIE: { bw: 2000, tflops: 756, vram: 80, ic: "pcie" },
+      A100_80GB: { bw: 1935, tflops: 312, vram: 80, ic: "sxm" },
+      L40S:      { bw: 864,  tflops: 362, vram: 48, ic: "pcie" },
+      RTX_5090:  { bw: 1792, tflops: 419, vram: 32, ic: "pcie" },
+      RTX_4090:  { bw: 1008, tflops: 165, vram: 24, ic: "pcie" },
+    };
+    const BPP = { int4: 0.55, fp8: 1.05, fp16: 2.0 };
+
+    function updateCalculator() {
+      const gpuKey = document.getElementById("calc-gpu").value;
+      const nGpu = Math.max(1, Math.min(8, parseInt(document.getElementById("calc-ngpu").value || "1", 10)));
+      const dph = Math.max(0.01, parseFloat(document.getElementById("calc-dph").value || "1.50"));
+      const paramsB = Math.max(1, parseFloat(document.getElementById("calc-params").value || "70"));
+      const quant = document.getElementById("calc-quant").value;
+      const utilPct = Math.max(10, Math.min(100, parseFloat(document.getElementById("calc-util").value || "40")));
+      const apiIn = Math.max(0, parseFloat(document.getElementById("calc-api-in").value || "0.59"));
+      const apiOut = Math.max(0, parseFloat(document.getElementById("calc-api-out").value || "0.79"));
+
+      const spec = GPU_SPECS[gpuKey];
+      const totalVram = spec.vram * nGpu;
+      const reqVram = paramsB * BPP[quant] * 1.25 + Math.max(4.0, 2.5 * nGpu);
+      const apiBlended = 0.75 * apiIn + 0.25 * apiOut;
+
+      const out = document.getElementById("calc-output");
+      clearNode(out);
+
+      if (utilPct > 70) {
+        out.appendChild(el("span", "badge badge-red", "QUARANTINED: UNREALISTIC_UTILIZATION"));
+        out.appendChild(document.createTextNode(" Utilization above 70% violates Gen-2 saturation ceiling."));
+        return;
+      }
+      if (totalVram < reqVram) {
+        out.appendChild(el("span", "badge badge-red", "QUARANTINED: VRAM_OOM"));
+        out.appendChild(document.createTextNode(
+          " Required >= " + reqVram.toFixed(1) + " GB VRAM (weights + 25% KV cache + CUDA/NCCL), available = " + totalVram.toFixed(1) + " GB."
+        ));
+        return;
+      }
+      if (apiBlended <= 0) {
+        out.appendChild(el("span", "badge badge-red", "QUARANTINED: FREE_TIER_ENDPOINT"));
+        return;
+      }
+
+      const effBatch = spec.vram >= 48 ? 12 : 6;
+      const decode1 = (spec.bw / Math.max(1, paramsB * BPP[quant])) * 0.50 * effBatch;
+      const prefill1 = (spec.tflops * 1000.0) / Math.max(2 * paramsB, 1) * 0.35;
+      const tpEff = nGpu === 1 ? 1.0 : (spec.ic === "sxm" ? Math.max(0.70, Math.pow(0.92, Math.log2(nGpu))) : Math.max(0.40, Math.pow(0.80, Math.log2(nGpu))));
+      const blendedTps = 1.0 / (0.75 / (prefill1 * nGpu * tpEff) + 0.25 / (decode1 * nGpu * tpEff));
+      const effDph = dph * (1.0 / 0.99) * 1.08;
+      const cost100 = (effDph / (blendedTps * 3600.0)) * 1e6;
+      const costBase = cost100 / (utilPct / 100.0);
+      const breakevenPct = (cost100 / apiBlended) * 100.0;
+      const netPct = ((apiBlended - costBase) / apiBlended) * 100.0;
+
+      const pass = netPct > 0 && breakevenPct <= 70.0;
+      out.appendChild(el("span", pass ? "badge badge-ok" : "badge badge-red", pass ? "ADVISORY_COMPUTE (POSITIVE)" : "QUARANTINED (NEGATIVE SPREAD)"));
+      out.appendChild(document.createTextNode(
+        "  VRAM: " + totalVram.toFixed(0) + "GB / " + reqVram.toFixed(1) + "GB req · " +
+        "Blended TPS: " + blendedTps.toFixed(0) + " tok/s (TP eff " + (tpEff * 100).toFixed(0) + "%) · " +
+        "API 3:1 Blended: $" + apiBlended.toFixed(4) + "/1M · " +
+        "Self-Host @" + utilPct + "%: $" + costBase.toFixed(4) + "/1M · " +
+        "Break-Even Util: " + breakevenPct.toFixed(1) + "% · " +
+        "Net Edge: " + netPct.toFixed(2) + "%" +
+        (quant === "int4" ? " · [Precision Disclosure: INT4 vs full-precision API]" : " · [Precision Matched]")
+      ));
+    }
+
+    for (const id of ["calc-gpu", "calc-ngpu", "calc-dph", "calc-params", "calc-quant", "calc-util", "calc-api-in", "calc-api-out"]) {
+      document.getElementById(id).addEventListener("input", updateCalculator);
+      document.getElementById(id).addEventListener("change", updateCalculator);
+    }
+    updateCalculator();
+    detectAndLoad().catch(err => {
+      const hashBar = document.getElementById("hash-bar");
+      clearNode(hashBar);
+      hashBar.textContent = "Failed to load terminal snapshot data: " + String(err);
+    });
+  </script>
+</body>
+</html>

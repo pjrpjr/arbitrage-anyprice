@@ -1,0 +1,75 @@
+{
+  "capture_span_hours": 0.045,
+  "exported_at_utc": "2026-12-04T01:17:47Z",
+  "has_snapshot": true,
+  "hash_chain": {
+    "broken_links": [],
+    "chain_valid": true,
+    "head_sha256": "29b23802d1e71d089b1c79178aafbef797b66cc3240d2bba630b1b2bb9ec6f97",
+    "total_runs": 2
+  },
+  "latest_run": {
+    "completed_at_utc": "2026-12-04T00:51:03Z",
+    "counts": {
+      "digital_asset_quotes": 20,
+      "gpu_offers": 521,
+      "llm_models": 468,
+      "macro_fx_rates": 30,
+      "prediction_markets": 2370,
+      "prediction_orderbooks": 48,
+      "quarantined_traps": 22,
+      "rdap_domains": 3,
+      "spread_opportunities": 26
+    },
+    "errors": {},
+    "prev_sha256": "cc1945a09a86c887da44cada5285789ff4b0a9dec6c021eb532ed0b0255af996",
+    "run_id": "run-cc683875dc7f",
+    "snapshot_sha256": "29b23802d1e71d089b1c79178aafbef797b66cc3240d2bba630b1b2bb9ec6f97",
+    "started_at_utc": "2026-12-04T00:48:22Z",
+    "status": "ok"
+  },
+  "posture": "Strictly read-only market analytics; $0 custody; zero automated order execution.",
+  "recent_runs_count": 2,
+  "risk_free_rate": {
+    "as_of_date": "2026-12-02",
+    "rate": 3.89,
+    "source": "nyfed_effr"
+  },
+  "service": "Arbitrage-AnyPrice",
+  "venue_breakdown": {
+    "digital_assets_by_venue": {
+      "coinbase": 5,
+      "coingecko": 8,
+      "kraken": 7
+    },
+    "gpu_offers_by_provider": {
+      "azure": 58,
+      "runpod": 51,
+      "vastai": 412
+    },
+    "llm_models_open_weight": 171,
+    "llm_models_total": 468,
+    "macro_fx_by_source": [
+      {
+        "cnt": 29,
+        "metric_type": "FX",
+        "source": "frankfurter"
+      },
+      {
+        "cnt": 1,
+        "metric_type": "RISK_FREE_RATE",
+        "source": "nyfed_effr"
+      }
+    ],
+    "prediction_markets_by_venue": {
+      "kalshi": 1650,
+      "manifold": 200,
+      "metaculus": 20,
+      "polymarket": 500
+    },
+    "prediction_orderbooks": 48,
+    "rdap_domains": 3,
+    "run_id": "run-cc683875dc7f"
+  },
+  "version": "0.2.0"
+}

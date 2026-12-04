@@ -1,0 +1,54 @@
+name: Publish MCP OCI Image & Register in Official MCP Registry
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  build-and-publish-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry (ghcr.io)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract package version from server.json
+        id: meta
+        run: |
+          VERSION=$(python3 -c 'import json; print(json.load(open("server.json"))["version"])')
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push OCI image to ghcr.io
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          provenance: false
+          sbom: false
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/arbitrage-anyprice:${{ steps.meta.outputs.version }}
+            ghcr.io/${{ github.repository_owner }}/arbitrage-anyprice:latest
+
+      - name: Install Official MCP Publisher CLI
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp
+          sudo install -m 0755 /tmp/mcp-publisher /usr/local/bin/mcp-publisher
+
+      - name: Authenticate via GitHub OIDC and publish server.json
+        run: |
+          mcp-publisher login github-oidc
+          mcp-publisher publish

@@ -1,0 +1,16 @@
+{
+  "chain_valid": true,
+  "exported_at_utc": "2026-12-04T01:17:47Z",
+  "file_sha256": {
+    "data/backtest.json": "bc0c9eedb0126113485ea62b97c7ffcc1ce4bd2bccfd5ae864a5ea6a0959eccb",
+    "data/backtest_audit.csv": "e855564110eff5ce1a9675d113d901653520ef54a2e8f703a25cf14621a67305",
+    "data/spreads.json": "13514e8efded6affc1a510b67bfb90e98b397a63aac94de4be1084e2b0568c48",
+    "data/summary.json": "fae54a7b3b261cc6dcdaab90bf8ec6ff0972b9c8eccbea687d54a2b68f1caa03",
+    "data/traps.json": "a3f1bc92d9b3d445b18703db004b908301b22f4d4acfa3c2638f526b87105065",
+    "index.html": "d8e6cf4f6abd241415d723f22a6831ebbbb44f52d16a69ccd473a9f936a32403"
+  },
+  "head_sha256": "29b23802d1e71d089b1c79178aafbef797b66cc3240d2bba630b1b2bb9ec6f97",
+  "latest_run_id": "run-cc683875dc7f",
+  "service": "Arbitrage-AnyPrice",
+  "total_runs": 2
+}

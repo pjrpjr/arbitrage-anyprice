@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "ARBITRAGE_REPORT.md": {
+      "bytes": 10114,
+      "sha256": "cf12c0ac0d16b71cd6556141a5118fef07dc1e8c863744b93789f012a4c1b081"
+    },
+    "backtest_audit.csv": {
+      "bytes": 11435,
+      "sha256": "e855564110eff5ce1a9675d113d901653520ef54a2e8f703a25cf14621a67305"
+    },
+    "backtest_audit.json": {
+      "bytes": 28052,
+      "sha256": "bc0c9eedb0126113485ea62b97c7ffcc1ce4bd2bccfd5ae864a5ea6a0959eccb"
+    }
+  },
+  "capture_span_hours": 0.045,
+  "chain_valid": true,
+  "counts": {
+    "digital_asset_quotes": 20,
+    "gpu_offers": 521,
+    "llm_models": 468,
+    "macro_fx_rates": 30,
+    "prediction_markets": 2370,
+    "prediction_orderbooks": 48,
+    "quarantined_traps": 22,
+    "rdap_domains": 3,
+    "spread_opportunities": 26
+  },
+  "generated_at_utc": "2026-12-04T01:17:47Z",
+  "head_sha256": "29b23802d1e71d089b1c79178aafbef797b66cc3240d2bba630b1b2bb9ec6f97",
+  "latest_completed_at_utc": "2026-12-04T00:51:03Z",
+  "latest_run_id": "run-cc683875dc7f",
+  "ledger_sha256_at_export": "027a8cd995672c9175c365c07a7d8e6ac89adfcb55a1c08c684fe67439ec7ae9",
+  "schema_version": "1.0",
+  "service": "Arbitrage-AnyPrice",
+  "total_runs": 2
+}

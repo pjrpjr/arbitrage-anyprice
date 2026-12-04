@@ -1,0 +1,20 @@
+# Python & build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# SQLite live binary DB & transient WAL/SHM (publish DB as GitHub Release asset, not git blob)
+data/*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*
+
+# Runtime logs & OS metadata
+logs/
+.DS_Store
+.metadata_never_index
