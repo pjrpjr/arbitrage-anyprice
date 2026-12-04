@@ -3,6 +3,7 @@
 **Cross-Market Real-Time Pricing Inefficiency, GPU-vs-LLM Token Compute Arbitrage & Prediction-Market Resolution-Rule Firewall Terminal.**
 
 [![CI](https://github.com/pjrpjr/arbitrage-anyprice/actions/workflows/ci.yml/badge.svg)](https://github.com/pjrpjr/arbitrage-anyprice/actions/workflows/ci.yml)
+[![Glama MCP Server](https://glama.ai/mcp/servers/pjrpjr/arbitrage-anyprice/badges/score.svg)](https://glama.ai/mcp/servers/pjrpjr/arbitrage-anyprice)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Strictly Zero-Custody & Read-Only Posture (MM-04)**: Pure read-only quantitative market-data analytics, resolution-rule equivalence auditing, and signed JSON/MCP/x402 feeds. `$0` client capital custodied, zero automated trading on restricted venues, and zero individualized investment advice.
@@ -83,6 +84,15 @@ Expose 6 strictly read-only quantitative tools to Claude Desktop, Cursor, or aut
 ```
 
 **HTTP MCP endpoint**: `POST /mcp` (JSON-RPC 2.0 `initialize`, `tools/list`, `tools/call`).
+
+### Try on Glama
+
+Browse the [Arbitrage-AnyPrice listing on Glama](https://glama.ai/mcp/servers/pjrpjr/arbitrage-anyprice) (`io.github.pjrpjr/arbitrage-anyprice` on the Official MCP Registry) to:
+
+- browse all 6 read-only quantitative tools and check the server's quality score
+- test the server online before installing using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![Arbitrage-AnyPrice MCP server](https://glama.ai/mcp/servers/pjrpjr/arbitrage-anyprice/badges/score.svg)](https://glama.ai/mcp/servers/pjrpjr/arbitrage-anyprice)
 
 ---
 

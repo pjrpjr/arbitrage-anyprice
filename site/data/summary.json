@@ -1,35 +1,35 @@
 {
-  "capture_span_hours": 0.045,
-  "exported_at_utc": "2026-12-04T01:17:47Z",
+  "capture_span_hours": 8.6903,
+  "exported_at_utc": "2026-12-04T09:48:08Z",
   "has_snapshot": true,
   "hash_chain": {
     "broken_links": [],
     "chain_valid": true,
-    "head_sha256": "29b23802d1e71d089b1c79178aafbef797b66cc3240d2bba630b1b2bb9ec6f97",
-    "total_runs": 2
+    "head_sha256": "ca847b4e7d002747a72dbc81b9f2f0b0b5f524b416515a2b664eaf901f581354",
+    "total_runs": 32
   },
   "latest_run": {
-    "completed_at_utc": "2026-12-04T00:51:03Z",
+    "completed_at_utc": "2026-12-04T09:29:46Z",
     "counts": {
       "digital_asset_quotes": 20,
-      "gpu_offers": 521,
+      "gpu_offers": 496,
       "llm_models": 468,
       "macro_fx_rates": 30,
       "prediction_markets": 2370,
       "prediction_orderbooks": 48,
-      "quarantined_traps": 22,
+      "quarantined_traps": 23,
       "rdap_domains": 3,
       "spread_opportunities": 26
     },
     "errors": {},
-    "prev_sha256": "cc1945a09a86c887da44cada5285789ff4b0a9dec6c021eb532ed0b0255af996",
-    "run_id": "run-cc683875dc7f",
-    "snapshot_sha256": "29b23802d1e71d089b1c79178aafbef797b66cc3240d2bba630b1b2bb9ec6f97",
-    "started_at_utc": "2026-12-04T00:48:22Z",
+    "prev_sha256": "8807d0fbf64f754571550817c78b18abf3b5962f26278c16dc1bfc8d16493e6e",
+    "run_id": "run-1f47a583f5cd",
+    "snapshot_sha256": "ca847b4e7d002747a72dbc81b9f2f0b0b5f524b416515a2b664eaf901f581354",
+    "started_at_utc": "2026-12-04T09:29:05Z",
     "status": "ok"
   },
   "posture": "Strictly read-only market analytics; $0 custody; zero automated order execution.",
-  "recent_runs_count": 2,
+  "recent_runs_count": 20,
   "risk_free_rate": {
     "as_of_date": "2026-12-02",
     "rate": 3.89,
@@ -44,8 +44,8 @@
     },
     "gpu_offers_by_provider": {
       "azure": 58,
-      "runpod": 51,
-      "vastai": 412
+      "runpod": 39,
+      "vastai": 399
     },
     "llm_models_open_weight": 171,
     "llm_models_total": 468,
@@ -69,7 +69,7 @@
     },
     "prediction_orderbooks": 48,
     "rdap_domains": 3,
-    "run_id": "run-cc683875dc7f"
+    "run_id": "run-1f47a583f5cd"
   },
   "version": "0.2.0"
 }

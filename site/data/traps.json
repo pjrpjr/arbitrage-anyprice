@@ -1,12 +1,12 @@
 {
-  "count": 22,
+  "count": 23,
   "quarantined_traps": [
     {
-      "apparent_gross_edge_pct": 97.1,
+      "apparent_gross_edge_pct": 96.95,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "apparent_midpoint_gap_pct": 97.1,
+        "apparent_midpoint_gap_pct": 96.95,
         "audit_meta_a": {
           "action_polarity": [
             "hike"
@@ -54,7 +54,7 @@
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 31,
+      "id": 653,
       "instrument_a": "4620900",
       "instrument_b": "KXFEDDECISION-26DEC-H0",
       "opportunity_key": "polymarket:4620900||kalshi:KXFEDDECISION-26DEC-H0",
@@ -64,18 +64,18 @@
         "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
         "Close/cutoff UTC timestamps diverge by 10.00h (limit=0.25h): A=2026-12-10T04:59:00Z vs B=2026-12-09T18:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Another Fed rate hike in 2026? (polymarket vs kalshi)",
       "trap_category": "SUBJECTIVE_ORACLE_ASYMMETRY",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 90.2,
+      "apparent_gross_edge_pct": 89.35,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "apparent_midpoint_gap_pct": 90.2,
+        "apparent_midpoint_gap_pct": 89.35,
         "audit_meta_a": {
           "action_polarity": [
             "hike"
@@ -119,7 +119,7 @@
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 28,
+      "id": 650,
       "instrument_a": "3215008",
       "instrument_b": "KXFEDDECISION-26DEC-H26",
       "opportunity_key": "polymarket:3215008||kalshi:KXFEDDECISION-26DEC-H26",
@@ -127,81 +127,18 @@
         "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
         "Close/cutoff UTC timestamps diverge by 5.00h (limit=0.25h): A=2026-12-09T23:59:00Z vs B=2026-12-09T18:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting? (polymarket vs kalshi)",
       "trap_category": "ASYMMETRIC_DEFINITION",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 66.9495,
+      "apparent_gross_edge_pct": 83.6,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "apparent_midpoint_gap_pct": 66.9495,
-        "audit_meta_a": {
-          "action_polarity": [],
-          "asymmetric_defs": {},
-          "boundary": {
-            "comparator": null,
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [
-            "consensus_media"
-          ],
-          "timezones": [
-            "ET"
-          ],
-          "void_policy": null
-        },
-        "audit_meta_b": {
-          "action_polarity": [],
-          "asymmetric_defs": {},
-          "boundary": {
-            "comparator": null,
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [],
-          "timezones": [],
-          "void_policy": null
-        },
-        "cutoff_delta_hours": 1556.0,
-        "matcher_similarity": 0.7937,
-        "trap_codes": [
-          "PLAY_MONEY_CONFLATION",
-          "SUBJECTIVE_ORACLE_ASYMMETRY",
-          "AMBIGUOUS_ORACLE_SOURCE",
-          "ASYMMETRIC_DEFINITION",
-          "INACTIVE_OR_HALTED_MARKET",
-          "CUTOFF_TIMEZONE_MISMATCH"
-        ]
-      },
-      "id": 38,
-      "instrument_a": "682705",
-      "instrument_b": "D453a53a52",
-      "opportunity_key": "polymarket:682705||manifold:D453a53a52",
-      "reasons": [
-        "Leg B (manifold:D453a53a52) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
-        "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
-        "Asymmetric oracle specification: Leg A=['consensus_media'] vs Leg B=['unspecified'].",
-        "Settlement event mismatch: one leg settles on inauguration/taking office (A=True, B=False) while the other settles on election/media call.",
-        "Leg A (polymarket:682705) close_time_utc=2026-10-28T03:59:00Z is already in the past.",
-        "Close/cutoff UTC timestamps diverge by 1556.00h (limit=0.25h): A=2026-10-28T03:59:00Z vs B=2026-12-31T23:59:00Z."
-      ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Will Benjamin Netanyahu be the next Prime Minister of Israel? (polymarket vs manifold)",
-      "trap_category": "PLAY_MONEY_CONFLATION",
-      "venue_a": "polymarket",
-      "venue_b": "manifold"
-    },
-    {
-      "apparent_gross_edge_pct": 66.65,
-      "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
-      "details": {
-        "apparent_midpoint_gap_pct": 66.65,
+        "apparent_midpoint_gap_pct": 83.6,
         "audit_meta_a": {
           "action_polarity": [],
           "asymmetric_defs": {},
@@ -243,7 +180,7 @@
           "ORACLE_SOURCE_MISMATCH"
         ]
       },
-      "id": 34,
+      "id": 656,
       "instrument_a": "665258",
       "instrument_b": "KXBTCMINY-27JAN01-50000.00",
       "opportunity_key": "polymarket:665258||kalshi:KXBTCMINY-27JAN01-50000.00",
@@ -251,18 +188,77 @@
         "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
         "Oracle/source set mismatch: Leg A uses ['consensus_media'] vs Leg B uses ['cf_benchmarks']."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Will China unban Bitcoin by 2027? (polymarket vs kalshi)",
       "trap_category": "SUBJECTIVE_ORACLE_ASYMMETRY",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 3.55,
+      "apparent_gross_edge_pct": 3.2279,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "apparent_midpoint_gap_pct": 3.55,
+        "apparent_midpoint_gap_pct": 3.2279,
+        "audit_meta_a": {
+          "action_polarity": [],
+          "asymmetric_defs": {},
+          "boundary": {
+            "comparator": null,
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [
+            "consensus_media"
+          ],
+          "timezones": [
+            "ET"
+          ],
+          "void_policy": null
+        },
+        "audit_meta_b": {
+          "action_polarity": [],
+          "asymmetric_defs": {},
+          "boundary": {
+            "comparator": null,
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [],
+          "timezones": [],
+          "void_policy": null
+        },
+        "cutoff_delta_hours": 768.0,
+        "matcher_similarity": 1.0,
+        "trap_codes": [
+          "PLAY_MONEY_CONFLATION",
+          "SUBJECTIVE_ORACLE_ASYMMETRY",
+          "AMBIGUOUS_ORACLE_SOURCE",
+          "CUTOFF_TIMEZONE_MISMATCH"
+        ]
+      },
+      "id": 657,
+      "instrument_a": "679018",
+      "instrument_b": "07Y0K0ibLQ2Q3i6QAgBE",
+      "opportunity_key": "polymarket:679018||manifold:07Y0K0ibLQ2Q3i6QAgBE",
+      "reasons": [
+        "Leg B (manifold:07Y0K0ibLQ2Q3i6QAgBE) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
+        "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
+        "Asymmetric oracle specification: Leg A=['consensus_media'] vs Leg B=['unspecified'].",
+        "Close/cutoff UTC timestamps diverge by 768.00h (limit=0.25h): A=2027-04-19T03:59:00Z vs B=2027-05-21T03:59:00Z."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Will Marine Le Pen win the 2027 French presidential election? (polymarket vs manifold)",
+      "trap_category": "PLAY_MONEY_CONFLATION",
+      "venue_a": "polymarket",
+      "venue_b": "manifold"
+    },
+    {
+      "apparent_gross_edge_pct": 2.6,
+      "arena": "prediction_cross_venue",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "apparent_midpoint_gap_pct": 2.6,
         "audit_meta_a": {
           "action_polarity": [],
           "asymmetric_defs": {},
@@ -304,7 +300,7 @@
           "ORACLE_SOURCE_MISMATCH"
         ]
       },
-      "id": 32,
+      "id": 654,
       "instrument_a": "1144471",
       "instrument_b": "KXBTCMAXY-26DEC31-99999.99",
       "opportunity_key": "polymarket:1144471||kalshi:KXBTCMAXY-26DEC31-99999.99",
@@ -312,7 +308,7 @@
         "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
         "Oracle/source set mismatch: Leg A uses ['consensus_media'] vs Leg B uses ['cf_benchmarks']."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Will Satoshi move any Bitcoin in 2026? (polymarket vs kalshi)",
       "trap_category": "SUBJECTIVE_ORACLE_ASYMMETRY",
       "venue_a": "polymarket",
@@ -321,7 +317,7 @@
     {
       "apparent_gross_edge_pct": 2.0,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
         "apparent_midpoint_gap_pct": 2.0,
         "audit_meta_a": {
@@ -368,7 +364,7 @@
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 26,
+      "id": 648,
       "instrument_a": "3215012",
       "instrument_b": "KXFEDDECISION-27JAN-H0",
       "opportunity_key": "polymarket:3215012||kalshi:KXFEDDECISION-27JAN-H0",
@@ -376,140 +372,18 @@
         "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
         "Close/cutoff UTC timestamps diverge by 10.00h (limit=0.25h): A=2027-01-28T04:59:00Z vs B=2027-01-27T18:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Will there be no change in Fed interest rates after the January 2027 meeting? (polymarket vs kalshi)",
       "trap_category": "ASYMMETRIC_DEFINITION",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 1.9226,
+      "apparent_gross_edge_pct": 0.45,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "apparent_midpoint_gap_pct": 1.9226,
-        "audit_meta_a": {
-          "action_polarity": [],
-          "asymmetric_defs": {},
-          "boundary": {
-            "comparator": null,
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [
-            "consensus_media"
-          ],
-          "timezones": [
-            "ET"
-          ],
-          "void_policy": null
-        },
-        "audit_meta_b": {
-          "action_polarity": [],
-          "asymmetric_defs": {},
-          "boundary": {
-            "comparator": null,
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [],
-          "timezones": [],
-          "void_policy": null
-        },
-        "cutoff_delta_hours": 768.0,
-        "matcher_similarity": 1.0,
-        "trap_codes": [
-          "PLAY_MONEY_CONFLATION",
-          "SUBJECTIVE_ORACLE_ASYMMETRY",
-          "AMBIGUOUS_ORACLE_SOURCE",
-          "CUTOFF_TIMEZONE_MISMATCH"
-        ]
-      },
-      "id": 35,
-      "instrument_a": "679018",
-      "instrument_b": "07Y0K0ibLQ2Q3i6QAgBE",
-      "opportunity_key": "polymarket:679018||manifold:07Y0K0ibLQ2Q3i6QAgBE",
-      "reasons": [
-        "Leg B (manifold:07Y0K0ibLQ2Q3i6QAgBE) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
-        "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
-        "Asymmetric oracle specification: Leg A=['consensus_media'] vs Leg B=['unspecified'].",
-        "Close/cutoff UTC timestamps diverge by 768.00h (limit=0.25h): A=2027-04-19T03:59:00Z vs B=2027-05-21T03:59:00Z."
-      ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Will Marine Le Pen win the 2027 French presidential election? (polymarket vs manifold)",
-      "trap_category": "PLAY_MONEY_CONFLATION",
-      "venue_a": "polymarket",
-      "venue_b": "manifold"
-    },
-    {
-      "apparent_gross_edge_pct": 1.0,
-      "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
-      "details": {
-        "apparent_midpoint_gap_pct": 1.0,
-        "audit_meta_a": {
-          "action_polarity": [
-            "hike"
-          ],
-          "asymmetric_defs": {
-            "fed_rate_metric": [
-              "target_upper_bound"
-            ]
-          },
-          "boundary": {
-            "comparator": null,
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [
-            "fomc_fed"
-          ],
-          "timezones": [],
-          "void_policy": null
-        },
-        "audit_meta_b": {
-          "action_polarity": [
-            "hike"
-          ],
-          "asymmetric_defs": {},
-          "boundary": {
-            "comparator": "lte",
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [
-            "fomc_fed"
-          ],
-          "timezones": [],
-          "void_policy": null
-        },
-        "cutoff_delta_hours": 10.0,
-        "matcher_similarity": 0.7583,
-        "trap_codes": [
-          "ASYMMETRIC_DEFINITION",
-          "CUTOFF_TIMEZONE_MISMATCH"
-        ]
-      },
-      "id": 29,
-      "instrument_a": "3215013",
-      "instrument_b": "KXFEDDECISION-27JAN-H25",
-      "opportunity_key": "polymarket:3215013||kalshi:KXFEDDECISION-27JAN-H25",
-      "reasons": [
-        "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
-        "Close/cutoff UTC timestamps diverge by 10.00h (limit=0.25h): A=2027-01-28T04:59:00Z vs B=2027-01-27T18:59:00Z."
-      ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting? (polymarket vs kalshi)",
-      "trap_category": "ASYMMETRIC_DEFINITION",
-      "venue_a": "polymarket",
-      "venue_b": "kalshi"
-    },
-    {
-      "apparent_gross_edge_pct": 0.95,
-      "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
-      "details": {
-        "apparent_midpoint_gap_pct": 0.95,
+        "apparent_midpoint_gap_pct": 0.45,
         "audit_meta_a": {
           "action_polarity": [
             "cut"
@@ -553,7 +427,7 @@
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 30,
+      "id": 652,
       "instrument_a": "3215011",
       "instrument_b": "KXFEDDECISION-27JAN-C25",
       "opportunity_key": "polymarket:3215011||kalshi:KXFEDDECISION-27JAN-C25",
@@ -561,18 +435,81 @@
         "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
         "Close/cutoff UTC timestamps diverge by 10.00h (limit=0.25h): A=2027-01-28T04:59:00Z vs B=2027-01-27T18:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting? (polymarket vs kalshi)",
       "trap_category": "ASYMMETRIC_DEFINITION",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 0.85,
+      "apparent_gross_edge_pct": 0.35,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "apparent_midpoint_gap_pct": 0.85,
+        "apparent_midpoint_gap_pct": 0.35,
+        "audit_meta_a": {
+          "action_polarity": [
+            "cut"
+          ],
+          "asymmetric_defs": {
+            "fed_rate_metric": [
+              "target_upper_bound"
+            ]
+          },
+          "boundary": {
+            "comparator": null,
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [
+            "fomc_fed"
+          ],
+          "timezones": [],
+          "void_policy": null
+        },
+        "audit_meta_b": {
+          "action_polarity": [
+            "cut"
+          ],
+          "asymmetric_defs": {},
+          "boundary": {
+            "comparator": "lte",
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [
+            "fomc_fed"
+          ],
+          "timezones": [],
+          "void_policy": null
+        },
+        "cutoff_delta_hours": 5.0,
+        "matcher_similarity": 0.7583,
+        "trap_codes": [
+          "ASYMMETRIC_DEFINITION",
+          "CUTOFF_TIMEZONE_MISMATCH"
+        ]
+      },
+      "id": 649,
+      "instrument_a": "3215006",
+      "instrument_b": "KXFEDDECISION-26DEC-C25",
+      "opportunity_key": "polymarket:3215006||kalshi:KXFEDDECISION-26DEC-C25",
+      "reasons": [
+        "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
+        "Close/cutoff UTC timestamps diverge by 5.00h (limit=0.25h): A=2026-12-09T23:59:00Z vs B=2026-12-09T18:59:00Z."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting? (polymarket vs kalshi)",
+      "trap_category": "ASYMMETRIC_DEFINITION",
+      "venue_a": "polymarket",
+      "venue_b": "kalshi"
+    },
+    {
+      "apparent_gross_edge_pct": 0.25,
+      "arena": "prediction_cross_venue",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "apparent_midpoint_gap_pct": 0.25,
         "audit_meta_a": {
           "action_polarity": [],
           "asymmetric_defs": {
@@ -622,7 +559,7 @@
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 24,
+      "id": 646,
       "instrument_a": "609655",
       "instrument_b": "KXRECSSNBER-26",
       "opportunity_key": "polymarket:609655||kalshi:KXRECSSNBER-26",
@@ -631,18 +568,44 @@
         "Asymmetric 'recession' definition: Leg A=['nber_declaration'] vs Leg B=['two_neg_gdp_quarters'].",
         "Close/cutoff UTC timestamps diverge by 13.42h (limit=0.25h): A=2027-01-31T00:00:00Z vs B=2027-01-31T13:25:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "US recession by end of 2026? (polymarket vs kalshi)",
       "trap_category": "ORACLE_SOURCE_MISMATCH",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 0.45,
-      "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "apparent_gross_edge_pct": 0.2002,
+      "arena": "fx_crypto_cross_rail",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "apparent_midpoint_gap_pct": 0.45,
+        "btc_eur_ask": 47071.2,
+        "btc_eur_bid": 47059.1,
+        "btc_usd_ask": 50848.7,
+        "btc_usd_bid": 50827.7,
+        "frankfurter_eur_usd": 1.082696,
+        "implied_buy_eur_rate": 1.080529,
+        "implied_sell_eur_rate": 1.079805
+      },
+      "id": 668,
+      "instrument_a": "BTC/USD\u00f7BTC/EUR",
+      "instrument_b": "EUR/USD",
+      "opportunity_key": "IMPLIED_EURUSD:kraken:kraken",
+      "reasons": [
+        "Executable implied EUR/USD edge (0.2002%) does not clear cross-rail FX+exchange friction (0.75%)."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Implied BTC EUR/USD (1.07980\u20131.08053) vs Frankfurter ECB (1.08270)",
+      "trap_category": "FX_RAIL_FRICTION_WIPEOUT",
+      "venue_a": "kraken",
+      "venue_b": "frankfurter_ecb"
+    },
+    {
+      "apparent_gross_edge_pct": 0.15,
+      "arena": "prediction_cross_venue",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "apparent_midpoint_gap_pct": 0.15,
         "audit_meta_a": {
           "action_polarity": [
             "hold"
@@ -687,7 +650,7 @@
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 25,
+      "id": 647,
       "instrument_a": "3215007",
       "instrument_b": "KXFEDDECISION-26DEC-H0",
       "opportunity_key": "polymarket:3215007||kalshi:KXFEDDECISION-26DEC-H0",
@@ -695,105 +658,16 @@
         "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
         "Close/cutoff UTC timestamps diverge by 5.00h (limit=0.25h): A=2026-12-09T23:59:00Z vs B=2026-12-09T18:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Will there be no change in Fed interest rates after the December 2026 meeting? (polymarket vs kalshi)",
       "trap_category": "ASYMMETRIC_DEFINITION",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 0.45,
-      "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
-      "details": {
-        "apparent_midpoint_gap_pct": 0.45,
-        "audit_meta_a": {
-          "action_polarity": [
-            "cut"
-          ],
-          "asymmetric_defs": {
-            "fed_rate_metric": [
-              "target_upper_bound"
-            ]
-          },
-          "boundary": {
-            "comparator": null,
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [
-            "fomc_fed"
-          ],
-          "timezones": [],
-          "void_policy": null
-        },
-        "audit_meta_b": {
-          "action_polarity": [
-            "cut"
-          ],
-          "asymmetric_defs": {},
-          "boundary": {
-            "comparator": "lte",
-            "observation": null
-          },
-          "negated": false,
-          "oracles": [
-            "fomc_fed"
-          ],
-          "timezones": [],
-          "void_policy": null
-        },
-        "cutoff_delta_hours": 5.0,
-        "matcher_similarity": 0.7583,
-        "trap_codes": [
-          "ASYMMETRIC_DEFINITION",
-          "CUTOFF_TIMEZONE_MISMATCH"
-        ]
-      },
-      "id": 27,
-      "instrument_a": "3215006",
-      "instrument_b": "KXFEDDECISION-26DEC-C25",
-      "opportunity_key": "polymarket:3215006||kalshi:KXFEDDECISION-26DEC-C25",
-      "reasons": [
-        "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
-        "Close/cutoff UTC timestamps diverge by 5.00h (limit=0.25h): A=2026-12-09T23:59:00Z vs B=2026-12-09T18:59:00Z."
-      ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting? (polymarket vs kalshi)",
-      "trap_category": "ASYMMETRIC_DEFINITION",
-      "venue_a": "polymarket",
-      "venue_b": "kalshi"
-    },
-    {
-      "apparent_gross_edge_pct": 0.2553,
-      "arena": "fx_crypto_cross_rail",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
-      "details": {
-        "btc_eur_ask": 49020.7,
-        "btc_eur_bid": 49020.2,
-        "btc_usd_ask": 52938.5,
-        "btc_usd_bid": 52938.4,
-        "frankfurter_eur_usd": 1.082696,
-        "implied_buy_eur_rate": 1.079932,
-        "implied_sell_eur_rate": 1.079919
-      },
-      "id": 45,
-      "instrument_a": "BTC/USD\u00f7BTC/EUR",
-      "instrument_b": "EUR/USD",
-      "opportunity_key": "IMPLIED_EURUSD:kraken:kraken",
-      "reasons": [
-        "Executable implied EUR/USD edge (0.2553%) does not clear cross-rail FX+exchange friction (0.75%)."
-      ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Implied BTC EUR/USD (1.07992\u20131.07993) vs Frankfurter ECB (1.08270)",
-      "trap_category": "FX_RAIL_FRICTION_WIPEOUT",
-      "venue_a": "kraken",
-      "venue_b": "frankfurter_ecb"
-    },
-    {
       "apparent_gross_edge_pct": 0.05,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
         "apparent_midpoint_gap_pct": 0.05,
         "audit_meta_a": {
@@ -836,107 +710,84 @@
           "ORACLE_SOURCE_MISMATCH"
         ]
       },
-      "id": 33,
+      "id": 655,
       "instrument_a": "948958",
       "instrument_b": "KXBTCMAXY-26DEC31-99999.99",
       "opportunity_key": "polymarket:948958||kalshi:KXBTCMAXY-26DEC31-99999.99",
       "reasons": [
         "Oracle/source set mismatch: Leg A uses ['binance'] vs Leg B uses ['cf_benchmarks']."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Bitcoin all time high by December 31, 2026? (polymarket vs kalshi)",
       "trap_category": "ORACLE_SOURCE_MISMATCH",
       "venue_a": "polymarket",
       "venue_b": "kalshi"
     },
     {
-      "apparent_gross_edge_pct": 0.0141,
+      "apparent_gross_edge_pct": 0.005,
       "arena": "fx_crypto_cross_rail",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "buy_ask": 49013.29,
+        "buy_ask": 0.99841,
         "fee_bps_total": 66.0,
-        "sell_bid": 49020.2,
+        "sell_bid": 0.99846,
         "transfer_drag_pct": 0.05
       },
-      "id": 43,
-      "instrument_a": "BTC/EUR",
-      "instrument_b": "BTC/EUR",
-      "opportunity_key": "BTC/EUR:coinbase->kraken",
+      "id": 665,
+      "instrument_a": "USDT/USD",
+      "instrument_b": "USDT/USD",
+      "opportunity_key": "USDT/USD:kraken->coinbase",
       "reasons": [
-        "Cross-venue gross spread (0.0141%) does not clear taker fees + transfer drag (0.7100%)."
+        "Cross-venue gross spread (0.0050%) does not clear taker fees + transfer drag (0.7100%)."
       ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Cross-Venue BTC/EUR: Buy coinbase (49013.2900) -> Sell kraken (49020.2000)",
+      "run_id": "run-1f47a583f5cd",
+      "title": "Cross-Venue USDT/USD: Buy kraken (0.9984) -> Sell coinbase (0.9985)",
+      "trap_category": "FX_CRYPTO_FEE_WIPEOUT",
+      "venue_a": "kraken",
+      "venue_b": "coinbase"
+    },
+    {
+      "apparent_gross_edge_pct": 0.0039,
+      "arena": "fx_crypto_cross_rail",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "buy_ask": 1544.76,
+        "fee_bps_total": 66.0,
+        "sell_bid": 1544.82,
+        "transfer_drag_pct": 0.05
+      },
+      "id": 663,
+      "instrument_a": "ETH/USD",
+      "instrument_b": "ETH/USD",
+      "opportunity_key": "ETH/USD:coinbase->kraken",
+      "reasons": [
+        "Cross-venue gross spread (0.0039%) does not clear taker fees + transfer drag (0.7100%)."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Cross-Venue ETH/USD: Buy coinbase (1544.7600) -> Sell kraken (1544.8200)",
       "trap_category": "FX_CRYPTO_FEE_WIPEOUT",
       "venue_a": "coinbase",
       "venue_b": "kraken"
     },
     {
-      "apparent_gross_edge_pct": 0.0108,
+      "apparent_gross_edge_pct": 0.0008,
       "arena": "fx_crypto_cross_rail",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
-        "buy_ask": 0.9254,
+        "buy_ask": 50827.3,
         "fee_bps_total": 66.0,
-        "sell_bid": 0.9255,
+        "sell_bid": 50827.7,
         "transfer_drag_pct": 0.05
       },
-      "id": 41,
-      "instrument_a": "USDC/EUR",
-      "instrument_b": "USDC/EUR",
-      "opportunity_key": "USDC/EUR:kraken->coinbase",
-      "reasons": [
-        "Cross-venue gross spread (0.0108%) does not clear taker fees + transfer drag (0.7100%)."
-      ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Cross-Venue USDC/EUR: Buy kraken (0.9254) -> Sell coinbase (0.9255)",
-      "trap_category": "FX_CRYPTO_FEE_WIPEOUT",
-      "venue_a": "kraken",
-      "venue_b": "coinbase"
-    },
-    {
-      "apparent_gross_edge_pct": 0.009,
-      "arena": "fx_crypto_cross_rail",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
-      "details": {
-        "buy_ask": 0.99811,
-        "fee_bps_total": 66.0,
-        "sell_bid": 0.9982,
-        "transfer_drag_pct": 0.05
-      },
-      "id": 42,
-      "instrument_a": "USDT/USD",
-      "instrument_b": "USDT/USD",
-      "opportunity_key": "USDT/USD:kraken->coinbase",
-      "reasons": [
-        "Cross-venue gross spread (0.0090%) does not clear taker fees + transfer drag (0.7100%)."
-      ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Cross-Venue USDT/USD: Buy kraken (0.9981) -> Sell coinbase (0.9982)",
-      "trap_category": "FX_CRYPTO_FEE_WIPEOUT",
-      "venue_a": "kraken",
-      "venue_b": "coinbase"
-    },
-    {
-      "apparent_gross_edge_pct": 0.0048,
-      "arena": "fx_crypto_cross_rail",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
-      "details": {
-        "buy_ask": 52935.87,
-        "fee_bps_total": 66.0,
-        "sell_bid": 52938.4,
-        "transfer_drag_pct": 0.05
-      },
-      "id": 44,
+      "id": 667,
       "instrument_a": "BTC/USD",
       "instrument_b": "BTC/USD",
       "opportunity_key": "BTC/USD:coinbase->kraken",
       "reasons": [
-        "Cross-venue gross spread (0.0048%) does not clear taker fees + transfer drag (0.7100%)."
+        "Cross-venue gross spread (0.0008%) does not clear taker fees + transfer drag (0.7100%)."
       ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Cross-Venue BTC/USD: Buy coinbase (52935.8700) -> Sell kraken (52938.4000)",
+      "run_id": "run-1f47a583f5cd",
+      "title": "Cross-Venue BTC/USD: Buy coinbase (50827.3000) -> Sell kraken (50827.7000)",
       "trap_category": "FX_CRYPTO_FEE_WIPEOUT",
       "venue_a": "coinbase",
       "venue_b": "kraken"
@@ -944,11 +795,11 @@
     {
       "apparent_gross_edge_pct": 0.0,
       "arena": "compute_gpu_vs_api",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
         "api_blended_usd_per_1m": 3.125,
         "gpu_reliability": 0.9706,
-        "gpu_usd_per_hour": 1.777659,
+        "gpu_usd_per_hour": 1.757526,
         "gpu_verified": false,
         "gpu_vram_gb_total": 79.65,
         "precision_disclosure": "Quantized INT4 self-hosting compared against full-precision API (quality/perplexity trade-off applies)",
@@ -960,15 +811,15 @@
         ],
         "utilization": 0.4
       },
-      "id": 40,
+      "id": 662,
       "instrument_a": "1x H100 PCIE (62454868)",
       "instrument_b": "anthracite-org/magnum-v4-72b",
       "opportunity_key": "vastai:62454868||openrouter:anthracite-org/magnum-v4-72b||int4",
       "reasons": [
         "Host vastai:62454868 is unverified (high preemption/security risk).",
-        "Host vastai:62454868 download bandwidth=93.3 Mbps < minimum 100 Mbps."
+        "Host vastai:62454868 download bandwidth=93.0 Mbps < minimum 100 Mbps."
       ],
-      "run_id": "run-cc683875dc7f",
+      "run_id": "run-1f47a583f5cd",
       "title": "Compute Arb: 1x H100 PCIE (vastai) vs anthracite-org/magnum-v4-72b [INT4]",
       "trap_category": "UNRELIABLE_SPOT_HOST",
       "venue_a": "vastai",
@@ -976,8 +827,94 @@
     },
     {
       "apparent_gross_edge_pct": 0.0,
+      "arena": "fx_crypto_cross_rail",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "buy_ask": 0.9255,
+        "fee_bps_total": 66.0,
+        "sell_bid": 0.9255,
+        "transfer_drag_pct": 0.05
+      },
+      "id": 664,
+      "instrument_a": "USDC/EUR",
+      "instrument_b": "USDC/EUR",
+      "opportunity_key": "USDC/EUR:kraken->coinbase",
+      "reasons": [
+        "Cross-venue gross spread (0.0000%) does not clear taker fees + transfer drag (0.7100%)."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Cross-Venue USDC/EUR: Buy kraken (0.9255) -> Sell coinbase (0.9255)",
+      "trap_category": "FX_CRYPTO_FEE_WIPEOUT",
+      "venue_a": "kraken",
+      "venue_b": "coinbase"
+    },
+    {
+      "apparent_gross_edge_pct": 0.0,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "apparent_midpoint_gap_pct": 0.0,
+        "audit_meta_a": {
+          "action_polarity": [
+            "hike"
+          ],
+          "asymmetric_defs": {
+            "fed_rate_metric": [
+              "target_upper_bound"
+            ]
+          },
+          "boundary": {
+            "comparator": null,
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [
+            "fomc_fed"
+          ],
+          "timezones": [],
+          "void_policy": null
+        },
+        "audit_meta_b": {
+          "action_polarity": [
+            "hike"
+          ],
+          "asymmetric_defs": {},
+          "boundary": {
+            "comparator": "lte",
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [
+            "fomc_fed"
+          ],
+          "timezones": [],
+          "void_policy": null
+        },
+        "cutoff_delta_hours": 10.0,
+        "matcher_similarity": 0.7583,
+        "trap_codes": [
+          "ASYMMETRIC_DEFINITION",
+          "CUTOFF_TIMEZONE_MISMATCH"
+        ]
+      },
+      "id": 651,
+      "instrument_a": "3215013",
+      "instrument_b": "KXFEDDECISION-27JAN-H25",
+      "opportunity_key": "polymarket:3215013||kalshi:KXFEDDECISION-27JAN-H25",
+      "reasons": [
+        "Asymmetric 'fed_rate_metric' definition: Leg A=['target_upper_bound'] vs Leg B=[].",
+        "Close/cutoff UTC timestamps diverge by 10.00h (limit=0.25h): A=2027-01-28T04:59:00Z vs B=2027-01-27T18:59:00Z."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting? (polymarket vs kalshi)",
+      "trap_category": "ASYMMETRIC_DEFINITION",
+      "venue_a": "polymarket",
+      "venue_b": "kalshi"
+    },
+    {
+      "apparent_gross_edge_pct": 0.0,
+      "arena": "prediction_cross_venue",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
         "apparent_midpoint_gap_pct": 0.0,
         "audit_meta_a": {
@@ -988,9 +925,7 @@
             "observation": null
           },
           "negated": false,
-          "oracles": [
-            "consensus_media"
-          ],
+          "oracles": [],
           "timezones": [
             "ET"
           ],
@@ -1008,31 +943,25 @@
           "timezones": [],
           "void_policy": null
         },
-        "cutoff_delta_hours": 1046.0166666666667,
-        "matcher_similarity": 0.8625,
+        "cutoff_delta_hours": 173.0,
+        "matcher_similarity": 0.89,
         "trap_codes": [
           "PLAY_MONEY_CONFLATION",
-          "SUBJECTIVE_ORACLE_ASYMMETRY",
-          "AMBIGUOUS_ORACLE_SOURCE",
-          "ASYMMETRIC_DEFINITION",
-          "INACTIVE_OR_HALTED_MARKET",
+          "ORACLE_SOURCE_MISMATCH",
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 36,
-      "instrument_a": "682714",
-      "instrument_b": "LlhNIh2zcR",
-      "opportunity_key": "polymarket:682714||manifold:LlhNIh2zcR",
+      "id": 658,
+      "instrument_a": "678409",
+      "instrument_b": "6U9tCEA0gn",
+      "opportunity_key": "polymarket:678409||manifold:6U9tCEA0gn",
       "reasons": [
-        "Leg B (manifold:LlhNIh2zcR) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
-        "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
-        "Asymmetric oracle specification: Leg A=['consensus_media'] vs Leg B=['unspecified'].",
-        "Settlement event mismatch: one leg settles on inauguration/taking office (A=True, B=False) while the other settles on election/media call.",
-        "Leg A (polymarket:682714) close_time_utc=2026-10-28T03:59:00Z is already in the past.",
-        "Close/cutoff UTC timestamps diverge by 1046.02h (limit=0.25h): A=2026-10-28T03:59:00Z vs B=2026-12-10T18:00:00Z."
+        "Leg B (manifold:6U9tCEA0gn) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
+        "Unrecognized custom resolution sources diverge: Leg A='boxofficemojo.com/year/2026' vs Leg B='manifold creator delfinasu'.",
+        "Close/cutoff UTC timestamps diverge by 173.00h (limit=0.25h): A=2027-01-08T04:59:00Z vs B=2026-12-31T23:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Will Gideon Sa\u2019ar be the next Prime Minister of Israel? (polymarket vs manifold)",
+      "run_id": "run-1f47a583f5cd",
+      "title": "Will Scream 7 be the top grossing movie of 2026? (polymarket vs manifold)",
       "trap_category": "PLAY_MONEY_CONFLATION",
       "venue_a": "polymarket",
       "venue_b": "manifold"
@@ -1040,7 +969,7 @@
     {
       "apparent_gross_edge_pct": 0.0,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
         "apparent_midpoint_gap_pct": 0.0,
         "audit_meta_a": {
@@ -1051,9 +980,7 @@
             "observation": null
           },
           "negated": false,
-          "oracles": [
-            "consensus_media"
-          ],
+          "oracles": [],
           "timezones": [
             "ET"
           ],
@@ -1071,31 +998,25 @@
           "timezones": [],
           "void_policy": null
         },
-        "cutoff_delta_hours": 1046.0166666666667,
-        "matcher_similarity": 0.8625,
+        "cutoff_delta_hours": 173.0,
+        "matcher_similarity": 0.89,
         "trap_codes": [
           "PLAY_MONEY_CONFLATION",
-          "SUBJECTIVE_ORACLE_ASYMMETRY",
-          "AMBIGUOUS_ORACLE_SOURCE",
-          "ASYMMETRIC_DEFINITION",
-          "INACTIVE_OR_HALTED_MARKET",
+          "ORACLE_SOURCE_MISMATCH",
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 37,
-      "instrument_a": "682719",
-      "instrument_b": "LlhNIh2zcR",
-      "opportunity_key": "polymarket:682719||manifold:LlhNIh2zcR",
+      "id": 659,
+      "instrument_a": "678410",
+      "instrument_b": "6U9tCEA0gn",
+      "opportunity_key": "polymarket:678410||manifold:6U9tCEA0gn",
       "reasons": [
-        "Leg B (manifold:LlhNIh2zcR) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
-        "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
-        "Asymmetric oracle specification: Leg A=['consensus_media'] vs Leg B=['unspecified'].",
-        "Settlement event mismatch: one leg settles on inauguration/taking office (A=True, B=False) while the other settles on election/media call.",
-        "Leg A (polymarket:682719) close_time_utc=2026-10-28T03:59:00Z is already in the past.",
-        "Close/cutoff UTC timestamps diverge by 1046.02h (limit=0.25h): A=2026-10-28T03:59:00Z vs B=2026-12-10T18:00:00Z."
+        "Leg B (manifold:6U9tCEA0gn) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
+        "Unrecognized custom resolution sources diverge: Leg A='boxofficemojo.com/year/2026' vs Leg B='manifold creator delfinasu'.",
+        "Close/cutoff UTC timestamps diverge by 173.00h (limit=0.25h): A=2027-01-08T04:59:00Z vs B=2026-12-31T23:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Will Israel Katz be the next Prime Minister of Israel? (polymarket vs manifold)",
+      "run_id": "run-1f47a583f5cd",
+      "title": "Will Michael be the top grossing movie of 2026? (polymarket vs manifold)",
       "trap_category": "PLAY_MONEY_CONFLATION",
       "venue_a": "polymarket",
       "venue_b": "manifold"
@@ -1103,7 +1024,62 @@
     {
       "apparent_gross_edge_pct": 0.0,
       "arena": "prediction_cross_venue",
-      "captured_at_utc": "2026-12-04T00:51:03Z",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "apparent_midpoint_gap_pct": 0.0,
+        "audit_meta_a": {
+          "action_polarity": [],
+          "asymmetric_defs": {},
+          "boundary": {
+            "comparator": null,
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [],
+          "timezones": [
+            "ET"
+          ],
+          "void_policy": null
+        },
+        "audit_meta_b": {
+          "action_polarity": [],
+          "asymmetric_defs": {},
+          "boundary": {
+            "comparator": null,
+            "observation": null
+          },
+          "negated": false,
+          "oracles": [],
+          "timezones": [],
+          "void_policy": null
+        },
+        "cutoff_delta_hours": 173.0,
+        "matcher_similarity": 0.89,
+        "trap_codes": [
+          "PLAY_MONEY_CONFLATION",
+          "ORACLE_SOURCE_MISMATCH",
+          "CUTOFF_TIMEZONE_MISMATCH"
+        ]
+      },
+      "id": 660,
+      "instrument_a": "678420",
+      "instrument_b": "6U9tCEA0gn",
+      "opportunity_key": "polymarket:678420||manifold:6U9tCEA0gn",
+      "reasons": [
+        "Leg B (manifold:6U9tCEA0gn) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
+        "Unrecognized custom resolution sources diverge: Leg A='boxofficemojo.com/year/2026' vs Leg B='manifold creator delfinasu'.",
+        "Close/cutoff UTC timestamps diverge by 173.00h (limit=0.25h): A=2027-01-08T04:59:00Z vs B=2026-12-31T23:59:00Z."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Will Jumanji 3 be the top grossing movie of 2026? (polymarket vs manifold)",
+      "trap_category": "PLAY_MONEY_CONFLATION",
+      "venue_a": "polymarket",
+      "venue_b": "manifold"
+    },
+    {
+      "apparent_gross_edge_pct": 0.0,
+      "arena": "prediction_cross_venue",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
       "details": {
         "apparent_midpoint_gap_pct": 0.0,
         "audit_meta_a": {
@@ -1134,36 +1110,55 @@
           "timezones": [],
           "void_policy": null
         },
-        "cutoff_delta_hours": 1046.0166666666667,
-        "matcher_similarity": 0.78,
+        "cutoff_delta_hours": 1170.0,
+        "matcher_similarity": 0.8167,
         "trap_codes": [
           "PLAY_MONEY_CONFLATION",
           "SUBJECTIVE_ORACLE_ASYMMETRY",
           "AMBIGUOUS_ORACLE_SOURCE",
-          "ASYMMETRIC_DEFINITION",
-          "INACTIVE_OR_HALTED_MARKET",
           "CUTOFF_TIMEZONE_MISMATCH"
         ]
       },
-      "id": 39,
-      "instrument_a": "682708",
-      "instrument_b": "LlhNIh2zcR",
-      "opportunity_key": "polymarket:682708||manifold:LlhNIh2zcR",
+      "id": 661,
+      "instrument_a": "679022",
+      "instrument_b": "WqdbRcw5wWApd0c6nDye",
+      "opportunity_key": "polymarket:679022||manifold:WqdbRcw5wWApd0c6nDye",
       "reasons": [
-        "Leg B (manifold:LlhNIh2zcR) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
+        "Leg B (manifold:WqdbRcw5wWApd0c6nDye) is on non-cash calibration/play-money venue 'manifold'; strictly barred from executable cash arbitrage.",
         "Subjective/governance oracle asymmetry: Leg A=['consensus_media'] vs Leg B=['none'].",
         "Asymmetric oracle specification: Leg A=['consensus_media'] vs Leg B=['unspecified'].",
-        "Settlement event mismatch: one leg settles on inauguration/taking office (A=True, B=False) while the other settles on election/media call.",
-        "Leg A (polymarket:682708) close_time_utc=2026-10-28T03:59:00Z is already in the past.",
-        "Close/cutoff UTC timestamps diverge by 1046.02h (limit=0.25h): A=2026-10-28T03:59:00Z vs B=2026-12-10T18:00:00Z."
+        "Close/cutoff UTC timestamps diverge by 1170.00h (limit=0.25h): A=2027-04-19T03:59:00Z vs B=2027-06-06T21:59:00Z."
       ],
-      "run_id": "run-cc683875dc7f",
-      "title": "Will Gadi Eizenkot be the next Prime Minister of Israel? (polymarket vs manifold)",
+      "run_id": "run-1f47a583f5cd",
+      "title": "Will David Lisnard win the 2027 French presidential election? (polymarket vs manifold)",
       "trap_category": "PLAY_MONEY_CONFLATION",
       "venue_a": "polymarket",
       "venue_b": "manifold"
+    },
+    {
+      "apparent_gross_edge_pct": -0.0132,
+      "arena": "fx_crypto_cross_rail",
+      "captured_at_utc": "2026-12-04T09:29:46Z",
+      "details": {
+        "buy_ask": 47071.2,
+        "fee_bps_total": 66.0,
+        "sell_bid": 47064.98,
+        "transfer_drag_pct": 0.05
+      },
+      "id": 666,
+      "instrument_a": "BTC/EUR",
+      "instrument_b": "BTC/EUR",
+      "opportunity_key": "BTC/EUR:kraken->coinbase",
+      "reasons": [
+        "Cross-venue gross spread (-0.0132%) does not clear taker fees + transfer drag (0.7100%)."
+      ],
+      "run_id": "run-1f47a583f5cd",
+      "title": "Cross-Venue BTC/EUR: Buy kraken (47071.2000) -> Sell coinbase (47064.9800)",
+      "trap_category": "FX_CRYPTO_FEE_WIPEOUT",
+      "venue_a": "kraken",
+      "venue_b": "coinbase"
     }
   ],
-  "run_id": "run-cc683875dc7f",
-  "snapshot_sha256": "29b23802d1e71d089b1c79178aafbef797b66cc3240d2bba630b1b2bb9ec6f97"
+  "run_id": "run-1f47a583f5cd",
+  "snapshot_sha256": "ca847b4e7d002747a72dbc81b9f2f0b0b5f524b416515a2b664eaf901f581354"
 }
