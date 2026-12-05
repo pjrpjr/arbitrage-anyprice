@@ -1,41 +1,41 @@
 {
   "artifacts": {
     "ARBITRAGE_REPORT.md": {
-      "bytes": 9957,
-      "sha256": "8b940ca4f6242b7d361a9d2fd82a23e7566e65592b4e78cac5ea21a4032ddc21"
+      "bytes": 9906,
+      "sha256": "d9a4936230ccba0cdf990f2270bd384f7f8eae78e82aacd6fde2a8c4a38eb913"
     },
     "backtest_audit.csv": {
-      "bytes": 81701,
-      "sha256": "d7060140b4184de5a1a23fdf416d5fc67858c0ce088270792aacb50f2b123864"
+      "bytes": 114694,
+      "sha256": "9088b989870826887a59d2595b48aa5bf196b859d5f5e1f54b25526448237808"
     },
     "backtest_audit.json": {
-      "bytes": 202124,
-      "sha256": "2f98de4b37170aa94720687277c53a2f8e0389ea3991dbd87ea75a3b966e786e"
+      "bytes": 283293,
+      "sha256": "d487061148dc93205ab6e9a5a3e4e0bea4085b5cdbd7824084fbae7734bac7ad"
     }
   },
-  "capture_span_hours": 12.0872,
+  "capture_span_hours": 23.4461,
   "chain_valid": true,
   "counts": {
     "digital_asset_quotes": 20,
-    "gpu_offers": 483,
-    "llm_models": 469,
+    "gpu_offers": 513,
+    "llm_models": 474,
     "macro_fx_rates": 30,
-    "prediction_markets": 2308,
+    "prediction_markets": 2376,
     "prediction_orderbooks": 48,
-    "quarantined_traps": 21,
+    "quarantined_traps": 23,
     "rdap_domains": 3,
-    "spread_opportunities": 25
+    "spread_opportunities": 28
   },
-  "display_completed_at_utc": "2026-12-04T12:53:35Z",
-  "display_run_id": "run-1956276f55e3",
-  "generated_at_utc": "2026-12-04T12:57:27Z",
-  "head_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
-  "latest_completed_at_utc": "2026-12-04T12:53:35Z",
-  "latest_run_id": "run-1956276f55e3",
-  "ledger_sha256_at_export": "5302199c210558373bb4cc5ce2de75c2d48e45090e1b972ea92cf499e90b9e10",
-  "ok_runs": 31,
-  "partial_ok_runs": 11,
+  "display_completed_at_utc": "2026-12-05T00:15:07Z",
+  "display_run_id": "run-2646cf2065dc",
+  "generated_at_utc": "2026-12-05T00:16:30Z",
+  "head_sha256": "574960c724d04eb1f4a25c797d782cd42d86d55d6b7cb587e3bb458ae92d3380",
+  "latest_completed_at_utc": "2026-12-05T00:15:07Z",
+  "latest_run_id": "run-2646cf2065dc",
+  "ledger_sha256_at_export": "4f0bb751b01e06abddd8f40fbc52a99d274747d3c8f69053959e27dc5d226da1",
+  "ok_runs": 49,
+  "partial_ok_runs": 30,
   "schema_version": "1.0",
   "service": "Arbitrage-AnyPrice",
-  "total_runs": 42
+  "total_runs": 79
 }

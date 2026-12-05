@@ -1,19 +1,19 @@
 {
   "chain_valid": true,
-  "display_run_id": "run-1956276f55e3",
-  "exported_at_utc": "2026-12-04T12:57:31Z",
+  "display_run_id": "run-2646cf2065dc",
+  "exported_at_utc": "2026-12-05T00:16:33Z",
   "file_sha256": {
-    "data/backtest.json": "2f98de4b37170aa94720687277c53a2f8e0389ea3991dbd87ea75a3b966e786e",
-    "data/backtest_audit.csv": "d7060140b4184de5a1a23fdf416d5fc67858c0ce088270792aacb50f2b123864",
-    "data/spreads.json": "257519613c37f805942fcc462e16237e624b753c13680e4a24d396c796ca34db",
-    "data/summary.json": "2334e7ee9ad8f1c97f48abd1148f4dd78eea5c63b494b5e991fb9b77fa761edd",
-    "data/traps.json": "3db0d296423bc13cf16de85db33cc217564770355c6a808ede0029324c18d286",
+    "data/backtest.json": "d487061148dc93205ab6e9a5a3e4e0bea4085b5cdbd7824084fbae7734bac7ad",
+    "data/backtest_audit.csv": "9088b989870826887a59d2595b48aa5bf196b859d5f5e1f54b25526448237808",
+    "data/spreads.json": "41e27d29164633016a0ec141cf9c9424992ca362c9bc09cd22fd070056406ae1",
+    "data/summary.json": "2e05f02938961834342201c6fa1ec1ac1afc79d8912716a08be3416c4bac62ef",
+    "data/traps.json": "2981cdc3dfe624bf4fff46d354d51b7990ec86ccaa656785547077a17290b4ef",
     "index.html": "95f90f93ce34ddf81e38b41667d528aa10e3ee20fc1081eb1036dcf779e50207"
   },
-  "head_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
-  "latest_run_id": "run-1956276f55e3",
-  "ok_runs": 31,
-  "partial_ok_runs": 11,
+  "head_sha256": "574960c724d04eb1f4a25c797d782cd42d86d55d6b7cb587e3bb458ae92d3380",
+  "latest_run_id": "run-2646cf2065dc",
+  "ok_runs": 49,
+  "partial_ok_runs": 30,
   "service": "Arbitrage-AnyPrice",
-  "total_runs": 42
+  "total_runs": 79
 }

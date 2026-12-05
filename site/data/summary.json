@@ -1,60 +1,60 @@
 {
-  "capture_span_hours": 12.0872,
+  "capture_span_hours": 23.4461,
   "display_run": {
-    "completed_at_utc": "2026-12-04T12:53:35Z",
+    "completed_at_utc": "2026-12-05T00:15:07Z",
     "counts": {
       "digital_asset_quotes": 20,
-      "gpu_offers": 483,
-      "llm_models": 469,
+      "gpu_offers": 513,
+      "llm_models": 474,
       "macro_fx_rates": 30,
-      "prediction_markets": 2308,
+      "prediction_markets": 2376,
       "prediction_orderbooks": 48,
-      "quarantined_traps": 21,
+      "quarantined_traps": 23,
       "rdap_domains": 3,
-      "spread_opportunities": 25
+      "spread_opportunities": 28
     },
     "errors": {},
-    "prev_sha256": "4cddeefbfcff66abe482066fae8347928cb399accb6d211e8c32f4dac52f4c29",
-    "run_id": "run-1956276f55e3",
-    "snapshot_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
-    "started_at_utc": "2026-12-04T12:51:08Z",
+    "prev_sha256": "43281e7bf335575596046ea25aa3fd0438a169898f290f7aed2d9c92d18c0cab",
+    "run_id": "run-2646cf2065dc",
+    "snapshot_sha256": "574960c724d04eb1f4a25c797d782cd42d86d55d6b7cb587e3bb458ae92d3380",
+    "started_at_utc": "2026-12-05T00:14:19Z",
     "status": "ok"
   },
-  "display_run_id": "run-1956276f55e3",
-  "exported_at_utc": "2026-12-04T12:57:31Z",
+  "display_run_id": "run-2646cf2065dc",
+  "exported_at_utc": "2026-12-05T00:16:33Z",
   "has_snapshot": true,
   "hash_chain": {
     "broken_links": [],
     "chain_valid": true,
-    "head_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
-    "total_runs": 42
+    "head_sha256": "574960c724d04eb1f4a25c797d782cd42d86d55d6b7cb587e3bb458ae92d3380",
+    "total_runs": 79
   },
   "latest_run": {
-    "completed_at_utc": "2026-12-04T12:53:35Z",
+    "completed_at_utc": "2026-12-05T00:15:07Z",
     "counts": {
       "digital_asset_quotes": 20,
-      "gpu_offers": 483,
-      "llm_models": 469,
+      "gpu_offers": 513,
+      "llm_models": 474,
       "macro_fx_rates": 30,
-      "prediction_markets": 2308,
+      "prediction_markets": 2376,
       "prediction_orderbooks": 48,
-      "quarantined_traps": 21,
+      "quarantined_traps": 23,
       "rdap_domains": 3,
-      "spread_opportunities": 25
+      "spread_opportunities": 28
     },
     "errors": {},
-    "prev_sha256": "4cddeefbfcff66abe482066fae8347928cb399accb6d211e8c32f4dac52f4c29",
-    "run_id": "run-1956276f55e3",
-    "snapshot_sha256": "7bf7db9587b7c8496cedee561e320fcd8b1fa7b52068f9b99ddafa000d98be09",
-    "started_at_utc": "2026-12-04T12:51:08Z",
+    "prev_sha256": "43281e7bf335575596046ea25aa3fd0438a169898f290f7aed2d9c92d18c0cab",
+    "run_id": "run-2646cf2065dc",
+    "snapshot_sha256": "574960c724d04eb1f4a25c797d782cd42d86d55d6b7cb587e3bb458ae92d3380",
+    "started_at_utc": "2026-12-05T00:14:19Z",
     "status": "ok"
   },
-  "ok_runs": 31,
-  "partial_ok_runs": 11,
+  "ok_runs": 49,
+  "partial_ok_runs": 30,
   "posture": "Strictly read-only market analytics; $0 custody; zero automated order execution.",
   "recent_runs_count": 20,
   "risk_free_rate": {
-    "as_of_date": "2026-12-02",
+    "as_of_date": "2026-12-03",
     "rate": 3.89,
     "source": "nyfed_effr"
   },
@@ -67,11 +67,11 @@
     },
     "gpu_offers_by_provider": {
       "azure": 58,
-      "runpod": 26,
-      "vastai": 399
+      "runpod": 48,
+      "vastai": 407
     },
-    "llm_models_open_weight": 172,
-    "llm_models_total": 469,
+    "llm_models_open_weight": 173,
+    "llm_models_total": 474,
     "macro_fx_by_source": [
       {
         "cnt": 29,
@@ -85,14 +85,14 @@
       }
     ],
     "prediction_markets_by_venue": {
-      "kalshi": 1588,
+      "kalshi": 1656,
       "manifold": 200,
       "metaculus": 20,
       "polymarket": 500
     },
     "prediction_orderbooks": 48,
     "rdap_domains": 3,
-    "run_id": "run-1956276f55e3"
+    "run_id": "run-2646cf2065dc"
   },
   "version": "0.2.0"
 }
