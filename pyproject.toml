@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "arbitrage-anyprice"
-version = "0.2.0"
+version = "0.2.1"
 description = "Cross-market real-time pricing inefficiency, GPU-vs-token compute arbitrage, and prediction-market spread discovery terminal with deterministic resolution-rule firewall and SQLite WAL snapshot ledger."
 requires-python = ">=3.11"
 dependencies = [
