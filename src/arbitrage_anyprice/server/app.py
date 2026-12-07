@@ -17,11 +17,14 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from arbitrage_anyprice.config import AppConfig
+from arbitrage_anyprice.connectors.http_client import raw_json_sha256
 from arbitrage_anyprice.engine.backtester import (
     compute_spread_decay_backtest,
     export_backtest_csv,
 )
+from arbitrage_anyprice.engine.pareto_frontier import detect_openrouter_pareto_frontier
 from arbitrage_anyprice.mcp_server import handle_mcp_request
+from arbitrage_anyprice.models import FeedGuardStatus, LiveFeedReceipt
 from arbitrage_anyprice.server.billing import (
     ReceiptFetcher,
     build_x402_payment_required_manifest,
@@ -192,6 +195,68 @@ def create_app(
             media_type="text/csv",
             headers={"Content-Disposition": "attachment; filename=backtest_audit.csv"},
         )
+
+    @app.get("/api/v1/pareto/openrouter")
+    async def api_pareto_openrouter(
+        open_weight_only: bool = Query(default=False),
+        max_age_seconds: int = Query(default=3600, ge=1, le=86400),
+        prompt_to_completion_ratio: float = Query(default=3.0, gt=0.0, le=100.0),
+    ) -> dict[str, Any]:
+        run_row, models = ledger.query_latest_llm_models(prefer_ok=True)
+        if not run_row or not models:
+            receipt = LiveFeedReceipt(
+                feed_name="openrouter_models",
+                source_url=f"sqlite://{ledger.db_path.name}",
+                http_status=200,
+                raw_bytes_len=0,
+                raw_body_sha256="0" * 64,
+                canonical_json_sha256="",
+                malformed=True,
+                guard_status=FeedGuardStatus.MALFORMED_FEED,
+                guard_reasons=["No OpenRouter LLM snapshot recorded in SQLite ledger."],
+            )
+            result = detect_openrouter_pareto_frontier(
+                [],
+                receipt=receipt,
+                open_weight_only=open_weight_only,
+                prompt_to_completion_ratio=prompt_to_completion_ratio,
+                max_feed_age_seconds=max_age_seconds,
+            )
+            return {
+                "run_id": run_row["run_id"] if run_row else None,
+                "snapshot_sha256": run_row["snapshot_sha256"] if run_row else None,
+                "receipt": receipt.model_dump(mode="json"),
+                "pareto": result.model_dump(mode="json"),
+            }
+
+        canonical_sha = raw_json_sha256([m.model_dump(mode="json") for m in models])
+        snapshot_sha = str(run_row["snapshot_sha256"])
+        receipt = LiveFeedReceipt(
+            feed_name="openrouter_models",
+            source_url=f"sqlite://{ledger.db_path.name}#{run_row['run_id']}",
+            http_status=200,
+            content_type="application/sqlite",
+            raw_bytes_len=len(models),
+            raw_body_sha256=snapshot_sha,
+            canonical_json_sha256=canonical_sha,
+            fetched_at_utc=str(run_row["completed_at_utc"]),
+            feed_as_of_utc=str(run_row["completed_at_utc"]),
+            item_count=len(models),
+            guard_status=FeedGuardStatus.VERIFIED,
+        )
+        result = detect_openrouter_pareto_frontier(
+            models,
+            receipt=receipt,
+            open_weight_only=open_weight_only,
+            prompt_to_completion_ratio=prompt_to_completion_ratio,
+            max_feed_age_seconds=max_age_seconds,
+        )
+        return {
+            "run_id": run_row["run_id"],
+            "snapshot_sha256": snapshot_sha,
+            "receipt": receipt.model_dump(mode="json"),
+            "pareto": result.model_dump(mode="json"),
+        }
 
     @app.get("/api/v1/billing/plans")
     async def api_billing_plans() -> dict[str, Any]:

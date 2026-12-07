@@ -197,3 +197,69 @@ class PollRunSummary(BaseModel):
     errors: dict[str, str] = Field(default_factory=dict)
     prev_sha256: str
     snapshot_sha256: str
+
+
+class FeedGuardStatus(str, Enum):
+    VERIFIED = "VERIFIED"
+    STALE_FEED = "STALE_FEED"
+    MALFORMED_FEED = "MALFORMED_FEED"
+    FUTURE_CLOCK_SKEW = "FUTURE_CLOCK_SKEW"
+    HTTP_ERROR = "HTTP_ERROR"
+
+
+class LiveFeedReceipt(BaseModel):
+    """Cryptographic SHA-256 receipt and freshness/schema guard audit for a read-only public feed fetch."""
+
+    feed_name: str
+    source_url: str
+    http_status: int = 200
+    content_type: str = ""
+    raw_bytes_len: int = Field(default=0, ge=0)
+    raw_body_sha256: str
+    canonical_json_sha256: str = ""
+    fetched_at_utc: str = Field(default_factory=utc_now_iso)
+    http_date_header: str | None = None
+    feed_as_of_utc: str | None = None
+    age_seconds: float | None = None
+    item_count: int = Field(default=0, ge=0)
+    stale: bool = False
+    malformed: bool = False
+    guard_status: FeedGuardStatus = FeedGuardStatus.VERIFIED
+    guard_reasons: list[str] = Field(default_factory=list)
+
+
+class EnergyPricePoint(BaseModel):
+    """Single day-ahead electricity spot price interval from Fraunhofer Energy-Charts."""
+
+    source: str = "fraunhofer_energy_charts"
+    bidding_zone: str
+    unix_seconds: int
+    timestamp_utc: str
+    price_eur_per_mwh: float
+    unit: str = "EUR / MWh"
+
+
+class EnergyZoneQuote(BaseModel):
+    """Validated summary of a public European bidding zone's day-ahead electricity price curve."""
+
+    source: str = "fraunhofer_energy_charts"
+    bidding_zone: str
+    unit: str = "EUR / MWh"
+    license_info: str = ""
+    deprecated: bool = False
+    slot_count: int = Field(..., ge=1)
+    resolution_minutes: int = Field(..., ge=1)
+    window_start_utc: str
+    window_end_utc: str
+    current_slot_utc: str
+    current_price_eur_per_mwh: float
+    mean_price_eur_per_mwh: float
+    min_price_eur_per_mwh: float
+    max_price_eur_per_mwh: float
+    std_price_eur_per_mwh: float = Field(..., ge=0.0)
+    peak_to_offpeak_spread_eur_per_mwh: float = Field(..., ge=0.0)
+    offpeak_window_utc: str
+    peak_window_utc: str
+    raw_body_sha256: str = ""
+    canonical_json_sha256: str = ""
+    captured_at_utc: str = Field(default_factory=utc_now_iso)

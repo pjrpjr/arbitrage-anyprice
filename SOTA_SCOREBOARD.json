@@ -1,0 +1,47 @@
+{
+  "mission_id": "MAINLINE-M11-ARBITRAGE-ANYPRICE",
+  "repo_url": "https://github.com/pjrpjr/arbitrage-anyprice.git",
+  "updated_utc": "2026-12-07T06:35:28Z",
+  "model": "gemini-4-neon-xhigh",
+  "tests_passed": 103,
+  "tests_total": 103,
+  "external_receipts_sha256": {
+    "openrouter_models": "9c83520a5b002d220ce7912d64510a67e886d5edc7cd7143816e30d595f5a1ab",
+    "energy_charts:DE-LU": "b78139db945da65ebffa370d6ee93ab98463dfdba6bceda5dc686f0033ef2352",
+    "energy_charts:FR": "dd7c5795c2eca7bb76faa025fd1a0f68aec593c86880021e7ea69cd9d6d8a28e",
+    "energy_charts:NL": "c334dd554cffddefc546e1e62f69c58e970e23c6a29e2b5b405c6c0bc6914474",
+    "energy_charts:NO2": "7b67e5482d3880413f8ce8a1018cb352c0db201a752bb97d0fdd37c65cf301c9",
+    "combined_receipts_sha256": "f26c1b28672bc2f71214fe718669953bb6a24e300b77981a497d14581f7c24d7",
+    "frontier_sha256": "7d0a6b02c2748ea253cc879c1021ca054bfb69ac7f18d6c477ed13a61bb9f671"
+  },
+  "measured_metrics": {
+    "existing_deterministic_tests_passed": 79,
+    "new_pareto_guard_unit_tests_passed": 24,
+    "pytest_warnings": 0,
+    "manifest_verifier_verdict": "PASS",
+    "live_pareto_audit_verdict": "VERIFIED",
+    "live_openrouter_models_fetched": 464,
+    "live_openrouter_eligible_paid": 440,
+    "live_openrouter_pareto_frontier_count": 9,
+    "live_openrouter_dominated_count": 431,
+    "live_openrouter_quarantined_free_or_dynamic": 24,
+    "live_openrouter_open_weight_eligible": 80,
+    "live_openrouter_open_weight_frontier_count": 13,
+    "live_energy_charts_zones_verified": 4,
+    "live_energy_charts_slots_per_zone": 96,
+    "live_energy_charts_frontier_zones": [
+      "NO2",
+      "NL"
+    ],
+    "live_energy_charts_dominated_zones": [
+      "DE-LU",
+      "FR"
+    ],
+    "live_energy_charts_de_lu_peak_offpeak_spread_eur_per_mwh": 533.93,
+    "live_energy_charts_no2_mean_eur_per_mwh": 229.6628,
+    "live_energy_charts_nl_min_eur_per_mwh": 166.81,
+    "live_cross_feed_skew_seconds": 2.0
+  },
+  "verdict": "PASS_VERIFIED",
+  "next_wave_action": "Wire Fraunhofer Energy-Charts + Pareto frontier audit into scheduled pipeline snapshots and expose a read-only x402-metered /api/v1/x402/pareto feed after reviewing PR from cloud/mainline-m11-arbitrage-anyprice."
+}

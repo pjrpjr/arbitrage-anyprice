@@ -987,3 +987,45 @@ class SnapshotLedger:
             "digital_assets_by_venue": {r["venue"]: r["cnt"] for r in da_rows},
             "rdap_domains": rdap_cnt,
         }
+
+    def query_latest_llm_models(
+        self,
+        *,
+        prefer_ok: bool = True,
+    ) -> tuple[dict[str, Any] | None, list[LLMModelQuote]]:
+        """Return (run_row, list[LLMModelQuote]) for the latest snapshot without mutating ledger state."""
+        target = self.get_latest_ok_run() if prefer_ok else self.get_latest_run()
+        if not target:
+            return None, []
+        run_id = str(target["run_id"])
+        with self.connection() as conn:
+            rows = conn.execute(
+                """
+                SELECT provider, model_id, name, prompt_usd_per_1m, completion_usd_per_1m,
+                       context_length, is_open_weight, canonical_family, param_billions_est,
+                       min_vram_gb_fp16, min_vram_gb_int4, is_free_tier, captured_at_utc
+                FROM llm_models
+                WHERE run_id = ?
+                ORDER BY id ASC
+                """,
+                (run_id,),
+            ).fetchall()
+        models = [
+            LLMModelQuote(
+                provider=str(r["provider"]),
+                model_id=str(r["model_id"]),
+                name=str(r["name"]),
+                prompt_usd_per_1m=float(r["prompt_usd_per_1m"]),
+                completion_usd_per_1m=float(r["completion_usd_per_1m"]),
+                context_length=int(r["context_length"]),
+                is_open_weight=bool(r["is_open_weight"]),
+                canonical_family=str(r["canonical_family"]),
+                param_billions_est=float(r["param_billions_est"]) if r["param_billions_est"] is not None else None,
+                min_vram_gb_fp16=float(r["min_vram_gb_fp16"]) if r["min_vram_gb_fp16"] is not None else None,
+                min_vram_gb_int4=float(r["min_vram_gb_int4"]) if r["min_vram_gb_int4"] is not None else None,
+                is_free_tier=bool(r["is_free_tier"]),
+                captured_at_utc=str(r["captured_at_utc"]),
+            )
+            for r in rows
+        ]
+        return target, models
