@@ -5,7 +5,10 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import re
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import Any
 
 import httpx
@@ -79,11 +82,55 @@ def is_valid_sha256_hex(value: str | None) -> bool:
     return isinstance(value, str) and bool(SHA256_HEX_RE.match(value))
 
 
+def parse_iso_utc(value: str | None) -> datetime | None:
+    """Parse an ISO-8601 timestamp string into a UTC-aware datetime (or None if invalid)."""
+    if not value or not isinstance(value, str):
+        return None
+    s = value.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def parse_http_date_utc(header_value: str | None) -> datetime | None:
+    """Parse an RFC 9110 / IMF-fixdate HTTP Date header into a UTC-aware datetime."""
+    if not header_value or not isinstance(header_value, str):
+        return None
+    try:
+        dt = parsedate_to_datetime(header_value.strip())
+    except (TypeError, ValueError, IndexError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
 def verify_feed_receipt_bytes(receipt: LiveFeedReceipt, raw_bytes: bytes) -> bool:
     """Verify that raw HTTP response bytes match the recorded SHA-256 digest and byte length."""
     if not is_valid_sha256_hex(receipt.raw_body_sha256):
         return False
     return len(raw_bytes) == receipt.raw_bytes_len and sha256_bytes(raw_bytes) == receipt.raw_body_sha256
+
+
+def verify_feed_receipt_full(receipt: LiveFeedReceipt, raw_bytes: bytes) -> bool:
+    """Verify both raw-body SHA-256/length AND strict RFC-8259 canonical-JSON SHA-256 integrity."""
+    if not verify_feed_receipt_bytes(receipt, raw_bytes):
+        return False
+    if not receipt.canonical_json_sha256:
+        return receipt.guard_status != FeedGuardStatus.VERIFIED
+    if not is_valid_sha256_hex(receipt.canonical_json_sha256):
+        return False
+    try:
+        parsed = decode_strict_json_bytes(raw_bytes)
+    except Exception:  # noqa: BLE001
+        return False
+    return raw_json_sha256(parsed) == receipt.canonical_json_sha256
 
 
 def _reject_json_non_finite(token: str) -> Any:
@@ -130,7 +177,9 @@ async def fetch_json_with_receipt(
                 delay = backoff_seconds * (attempt + 1)
                 if retry_after:
                     try:
-                        delay = min(10.0, max(delay, float(retry_after)))
+                        parsed_ra = float(retry_after)
+                        if math.isfinite(parsed_ra) and parsed_ra > 0.0:
+                            delay = min(10.0, max(delay, parsed_ra))
                     except ValueError:
                         pass
                 await asyncio.sleep(delay)
@@ -143,9 +192,13 @@ async def fetch_json_with_receipt(
                 continue
             fetched_at = utc_now_iso()
             err_bytes = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+            try:
+                resolved_err_url = str(httpx.URL(url, params=params))
+            except Exception:  # noqa: BLE001
+                resolved_err_url = url
             receipt = LiveFeedReceipt(
                 feed_name=feed_name,
-                source_url=url,
+                source_url=resolved_err_url,
                 http_status=0,
                 raw_bytes_len=0,
                 raw_body_sha256=sha256_bytes(b""),
